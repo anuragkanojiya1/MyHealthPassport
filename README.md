@@ -102,15 +102,6 @@ Download **MyHealthPassport** on your Android device directly from the Google Pl
 - 🛒 **Download from Google Play Store:** [MyHealthPassport on Google Play](https://play.google.com/store/apps/details?id=com.anuragkanojiya.myhealthpassport)
 - 📦 **Download APK from GitHub Releases:** [MyHealthPassport Releases](https://github.com/anuragkanojiya1/MyHealthPassport/releases)
 
-### 🛠️ Building From Android Studio
-
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/anuragkanojiya1/MyHealthPassport.git
-   ```
-2. **Open the project in Android Studio.**
-3. **Build and Run.**
-
 ---
 
 ## 📄 License
