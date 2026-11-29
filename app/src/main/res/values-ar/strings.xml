@@ -36,6 +36,7 @@
     <string name="nav_home">الرئيسية</string>
     <string name="nav_health_agent">وكيل الصحة الذكي</string>
     <string name="nav_emergency_contacts">جهات اتصال الطوارئ</string>
+    <string name="nav_medication">الأدوية</string>
     <string name="nav_health_info">إضافة معلومات صحية</string>
     <string name="nav_get_health_info">الاستعلام عن البيانات الصحية</string>
     <string name="nav_medical_report_analyser">محلل التقارير الطبية</string>

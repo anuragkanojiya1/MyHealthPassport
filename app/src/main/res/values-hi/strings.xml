@@ -36,6 +36,7 @@
     <string name="nav_home">होम</string>
     <string name="nav_health_agent">स्वास्थ्य एजेंट</string>
     <string name="nav_emergency_contacts">आपातकालीन संपर्क</string>
+    <string name="nav_medication">दवाएं</string>
     <string name="nav_health_info">स्वास्थ्य जानकारी जोड़ें</string>
     <string name="nav_get_health_info">स्वास्थ्य जानकारी खोजें</string>
     <string name="nav_medical_report_analyser">मेडिकल रिपोर्ट विश्लेषक</string>

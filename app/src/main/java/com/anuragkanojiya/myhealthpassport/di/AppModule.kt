@@ -2,6 +2,9 @@ package com.anuragkanojiya.myhealthpassport.di
 
 import android.content.Context
 import androidx.work.WorkManager
+import com.anuragkanojiya.myhealthpassport.data.local.database.AppDatabase
+import com.anuragkanojiya.myhealthpassport.data.local.database.EmergencyContactDao
+import com.anuragkanojiya.myhealthpassport.data.local.database.MedicationDao
 import com.anuragkanojiya.myhealthpassport.data.repository.HealthRepositoryImpl
 import com.anuragkanojiya.myhealthpassport.domain.repository.HealthRepository
 import com.anuragkanojiya.myhealthpassport.core.security.CryptoManager
@@ -61,4 +64,22 @@ object AppModule {
         gson: Gson,
         cryptoManager: CryptoManager
     ): HealthRepository = HealthRepositoryImpl(firestore, auth, gson, cryptoManager)
+
+    @Provides
+    @Singleton
+    fun provideAppDatabase(@ApplicationContext context: Context): AppDatabase {
+        return AppDatabase.getDatabase(context)
+    }
+
+    @Provides
+    @Singleton
+    fun provideEmergencyContactDao(db: AppDatabase): EmergencyContactDao {
+        return db.contactDao()
+    }
+
+    @Provides
+    @Singleton
+    fun provideMedicationDao(db: AppDatabase): MedicationDao {
+        return db.medicationDao()
+    }
 }

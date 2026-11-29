@@ -48,12 +48,6 @@ fun PrivacyPolicyScreen(navController: NavController) {
                 .verticalScroll(rememberScrollState())
                 .padding(16.dp)
         ) {
-            Text(
-                text = stringResource(R.string.privacy_title),
-                style = MaterialTheme.typography.headlineSmall,
-                fontWeight = FontWeight.Bold,
-                color = HealthBlueDark
-            )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
                 text = stringResource(R.string.privacy_effective_date),

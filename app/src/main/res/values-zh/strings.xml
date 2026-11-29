@@ -36,6 +36,7 @@
     <string name="nav_home">首页</string>
     <string name="nav_health_agent">健康 Agent</string>
     <string name="nav_emergency_contacts">紧急联系人</string>
+    <string name="nav_medication">药物</string>
     <string name="nav_health_info">添加健康信息</string>
     <string name="nav_get_health_info">查询健康信息</string>
     <string name="nav_medical_report_analyser">医疗报告分析器</string>

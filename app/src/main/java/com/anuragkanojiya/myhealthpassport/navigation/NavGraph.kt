@@ -28,6 +28,7 @@ import com.anuragkanojiya.myhealthpassport.feature.dashboard.ChartScreen
 import com.anuragkanojiya.myhealthpassport.feature.health.GetHealthInfo
 import com.anuragkanojiya.myhealthpassport.feature.home.NavigationDrawer
 import com.anuragkanojiya.myhealthpassport.feature.home.SplashScreen
+import com.anuragkanojiya.myhealthpassport.feature.medication.MedicationScreen
 import com.anuragkanojiya.myhealthpassport.feature.privacy.PrivacyPolicyScreen
 import com.anuragkanojiya.myhealthpassport.feature.settings.ApiKeySettingsScreen
 import com.anuragkanojiya.myhealthpassport.feature.settings.SettingsScreen
@@ -70,6 +71,12 @@ fun NavGraph(
                     navController = navController,
                     healthViewModel = hiltViewModel()
                 )
+            }
+        }
+
+        composable(Screen.MedicationScreen.route) {
+            NavigationDrawer(navController = navController) {
+                MedicationScreen(navController = navController)
             }
         }
 

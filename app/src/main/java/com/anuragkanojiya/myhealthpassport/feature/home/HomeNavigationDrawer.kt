@@ -1,10 +1,16 @@
 package com.anuragkanojiya.myhealthpassport.feature.home
 
 import android.content.Intent
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.ExperimentalAnimationApi
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
@@ -12,13 +18,18 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
+import androidx.compose.material.icons.outlined.Home
+import androidx.compose.material.icons.outlined.Medication
+import androidx.compose.material.icons.outlined.StackedLineChart
 import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.draw.shadow
@@ -44,6 +55,8 @@ import com.google.firebase.auth.auth
 import kotlinx.coroutines.launch
 import androidx.core.net.toUri
 import com.anuragkanojiya.myhealthpassport.R
+import com.anuragkanojiya.myhealthpassport.core.designsystem.components.BottomNavigationBar
+import com.anuragkanojiya.myhealthpassport.core.designsystem.components.FlipIcon
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -60,6 +73,21 @@ fun NavigationDrawer(
     )
 
     val context = LocalContext.current
+
+    val topBarTitle = when (currentRoute) {
+        Screen.FlipAnimation.route -> stringResource(R.string.app_name)
+        Screen.AgentScreen.route -> stringResource(R.string.nav_health_agent)
+        Screen.EmergencyContacts.route -> stringResource(R.string.nav_emergency_contacts)
+        Screen.HealthInfo.route -> stringResource(R.string.nav_health_info)
+        Screen.GetHealthInfo.route -> stringResource(R.string.nav_get_health_info)
+        Screen.HealthAiScreen.route -> stringResource(R.string.nav_medical_report_analyser)
+        Screen.ChartScreen.route -> stringResource(R.string.nav_analytics_graphs)
+        Screen.SettingsScreen.route -> stringResource(R.string.nav_settings)
+        Screen.MedicationScreen.route -> stringResource(R.string.nav_medication)
+        Screen.ApiKeySettings.route -> stringResource(R.string.api_key_title)
+        Screen.PrivacyPolicy.route -> stringResource(R.string.settings_privacy_policy)
+        else -> stringResource(R.string.app_name)
+    }
 
     ModalNavigationDrawer(
         drawerState = drawerState,
@@ -227,7 +255,7 @@ fun NavigationDrawer(
                     TopAppBar(
                         title = {
                             Text(
-                                text = "MyHealthPassport",
+                                text = topBarTitle,
                                 fontWeight = FontWeight.SemiBold
                             )
                         },
@@ -265,80 +293,6 @@ fun NavigationDrawer(
 }
 
 private data class DrawerItem(val label: String, val icon: ImageVector, val route: String)
-
-@Composable
-fun BottomNavigationBar(navController: NavController) {
-    val items = listOf(
-        BottomNavItem(stringResource(R.string.nav_home), Icons.Rounded.Home, Screen.FlipAnimation.route),
-        BottomNavItem(stringResource(R.string.nav_analytics_graphs), Icons.Rounded.Analytics, Screen.ChartScreen.route)
-    )
-
-    val navBackStackEntry = navController.currentBackStackEntryAsState()
-    val currentRoute = navBackStackEntry.value?.destination?.route
-
-    val gradient = Brush.horizontalGradient(
-        colors = listOf(HealthBlue, HealthBlueDark)
-    )
-
-    Surface(
-        modifier = Modifier.fillMaxWidth(),
-        shadowElevation = 12.dp,
-        tonalElevation = 4.dp
-    ) {
-        Box(
-            modifier = Modifier
-                .background(gradient)
-                .navigationBarsPadding()
-                .padding(vertical = 8.dp)
-        ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceEvenly,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                items.forEach { item ->
-                    val selected = currentRoute == item.route
-                    val scale by animateFloatAsState(if (selected) 1.15f else 1f, label = "scale")
-
-                    Column(
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        modifier = Modifier
-                            .clip(RoundedCornerShape(16.dp))
-                            .clickable {
-                                if (currentRoute != item.route) {
-                                    navController.navigate(item.route) {
-                                        popUpTo(navController.graph.findStartDestination().id) {
-                                            saveState = true
-                                        }
-                                        launchSingleTop = true
-                                        restoreState = true
-                                    }
-                                }
-                            }
-                            .padding(horizontal = 24.dp, vertical = 8.dp)
-                            .scale(scale)
-                    ) {
-                        Icon(
-                            imageVector = item.icon,
-                            contentDescription = item.label,
-                            tint = if (selected) Color.White else Color.White.copy(alpha = 0.65f),
-                            modifier = Modifier.size(26.dp)
-                        )
-                        Spacer(modifier = Modifier.height(4.dp))
-                        Text(
-                            text = item.label,
-                            color = if (selected) Color.White else Color.White.copy(alpha = 0.65f),
-                            fontSize = 13.sp,
-                            fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium
-                        )
-                    }
-                }
-            }
-        }
-    }
-}
-
-data class BottomNavItem(val label: String, val icon: ImageVector, val route: String)
 
 @Preview(showBackground = true)
 @Composable

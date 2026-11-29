@@ -38,22 +38,22 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
-import com.anuragkanojiya.myhealthpassport.data.local.database.EmergencyContactDatabase
+import com.anuragkanojiya.myhealthpassport.data.local.database.AppDatabase
 import com.anuragkanojiya.myhealthpassport.domain.repository.EmergencyContactRepository
 import com.anuragkanojiya.myhealthpassport.data.local.database.EmergencyContactViewModel
 import com.anuragkanojiya.myhealthpassport.data.local.database.EmergencyContactViewModelFactory
-import com.anuragkanojiya.myhealthpassport.data.local.database.Entity
 import com.anuragkanojiya.myhealthpassport.core.designsystem.theme.HealthBlue
 import com.anuragkanojiya.myhealthpassport.core.designsystem.theme.HealthBlueDark
 import com.anuragkanojiya.myhealthpassport.core.designsystem.theme.MyHealthPassportTheme
 import androidx.core.net.toUri
 import com.anuragkanojiya.myhealthpassport.R
+import com.anuragkanojiya.myhealthpassport.data.local.database.EmergencyContactEntity
 import com.anuragkanojiya.myhealthpassport.domain.model.EmergencyContact
 
 @Composable
 fun EmergencyContactsScreen(navController: NavController) {
     val context = LocalContext.current
-    val db = remember { EmergencyContactDatabase.getDatabase(context) }
+    val db = remember { AppDatabase.getDatabase(context) }
     val dao = remember { db.contactDao() }
     val repository = remember { EmergencyContactRepository(dao) }
 
@@ -79,9 +79,9 @@ fun EmergencyContactsScreen(navController: NavController) {
 @Composable
 fun EmergencyContactsList(
     standardContacts: List<EmergencyContact>,
-    savedContacts: List<Entity>,
+    savedContacts: List<EmergencyContactEntity>,
     onAddContact: (String, String) -> Unit,
-    onDeleteContact: (Entity) -> Unit
+    onDeleteContact: (EmergencyContactEntity) -> Unit
 ) {
     var phone by remember { mutableStateOf("") }
     var name by remember { mutableStateOf("") }
@@ -116,15 +116,7 @@ fun EmergencyContactsList(
                     .fillMaxSize()
                     .padding(bottom = 88.dp) // Adjusted for the dynamic Add button
             ) {
-                Text(
-                    text = stringResource(R.string.emergency_title),
-                    style = MaterialTheme.typography.headlineMedium,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onBackground,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 16.dp, vertical = 20.dp)
-                )
+                Spacer(modifier = Modifier.height(12.dp))
 
                 LazyColumn(
                     modifier = Modifier.fillMaxSize(),
@@ -400,8 +392,8 @@ fun EmergencyContactsScreenPreview() {
                 EmergencyContact("Ambulance", "102")
             ),
             savedContacts = listOf(
-                Entity(id = 1, name = "Family Doctor", phone = "555-0199"),
-                Entity(id = 2, name = "Local Clinic", phone = "555-0123")
+                EmergencyContactEntity(id = 1, name = "Family Doctor", phone = "555-0199"),
+                EmergencyContactEntity(id = 2, name = "Local Clinic", phone = "555-0123")
             ),
             onAddContact = { _, _ -> },
             onDeleteContact = {}

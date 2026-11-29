@@ -146,7 +146,7 @@ fun HealthAiScreen(
                 val inputStream: InputStream? = context.contentResolver.openInputStream(uri)
                 bitmap = BitmapFactory.decodeStream(inputStream)
             } catch (e: Exception) {
-                Toast.makeText(context, context.getString(R.string.report_load_image_failed), Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, context.resources.getString(R.string.report_load_image_failed), Toast.LENGTH_SHORT).show()
             }
         }
     }
@@ -159,7 +159,7 @@ fun HealthAiScreen(
         openGallery(getImageLauncher)
 
         if (!notificationGranted) {
-            Toast.makeText(context, context.getString(R.string.report_notifications_disabled), Toast.LENGTH_LONG).show()
+            Toast.makeText(context, context.resources.getString(R.string.report_notifications_disabled), Toast.LENGTH_LONG).show()
         }
     }
 
@@ -192,12 +192,7 @@ fun HealthAiScreen(
                     .padding(horizontal = 16.dp, vertical = 8.dp)
                     .verticalScroll(rememberScrollState()),
             ) {
-                Text(
-                    text = stringResource(R.string.report_analysis_title),
-                    style = MaterialTheme.typography.headlineMedium,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onBackground
-                )
+
                 Text(
                     text = stringResource(R.string.report_choose_option),
                     style = MaterialTheme.typography.bodyMedium,

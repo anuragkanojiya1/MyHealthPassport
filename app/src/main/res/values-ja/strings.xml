@@ -36,6 +36,7 @@
     <string name="nav_home">ホーム</string>
     <string name="nav_health_agent">ヘルスエージェント</string>
     <string name="nav_emergency_contacts">緊急連絡先</string>
+    <string name="nav_medication">処方薬</string>
     <string name="nav_health_info">健康情報を追加</string>
     <string name="nav_get_health_info">健康情報を検索</string>
     <string name="nav_medical_report_analyser">医療レポートアナライザー</string>

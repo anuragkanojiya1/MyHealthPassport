@@ -14,11 +14,11 @@ class EmergencyContactViewModel(private val repository: EmergencyContactReposito
 
     fun addContact(name: String, phone: String) {
         viewModelScope.launch {
-            repository.insert(Entity(name = name, phone = phone))
+            repository.insert(EmergencyContactEntity(name = name, phone = phone))
         }
     }
 
-    fun removeContact(contact: Entity) {
+    fun removeContact(contact: EmergencyContactEntity) {
         viewModelScope.launch {
             repository.delete(contact)
         }

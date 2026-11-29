@@ -24,4 +24,3 @@ dependencyResolutionManagement {
 
 rootProject.name = "MyHealthPassport"
 include(":app")
- 

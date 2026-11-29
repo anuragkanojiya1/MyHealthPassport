@@ -36,6 +36,7 @@
     <string name="nav_home">Início</string>
     <string name="nav_health_agent">Agente de Saúde</string>
     <string name="nav_emergency_contacts">Contatos de Emergência</string>
+    <string name="nav_medication">Medicamentos</string>
     <string name="nav_health_info">Informações de Saúde</string>
     <string name="nav_get_health_info">Buscar Dados de Saúde</string>
     <string name="nav_medical_report_analyser">Analisador de Exames Médicos</string>

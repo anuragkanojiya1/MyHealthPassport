@@ -7,11 +7,11 @@ import kotlinx.coroutines.flow.Flow
 interface EmergencyContactDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
-    suspend fun insertContact(contact: Entity)
+    suspend fun insertContact(contact: EmergencyContactEntity)
 
     @Delete
-    suspend fun deleteContact(contact: Entity)
+    suspend fun deleteContact(contact: EmergencyContactEntity)
 
     @Query("SELECT * FROM emergency_contacts ORDER BY id DESC")
-    fun getAllContacts(): Flow<List<Entity>>
+    fun getAllContacts(): Flow<List<EmergencyContactEntity>>
 }

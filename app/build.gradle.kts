@@ -25,8 +25,8 @@ android {
         minSdk = 26
         targetSdk = 36
 
-        versionCode = 38
-        versionName = "1.3.3"
+        versionCode = 39
+        versionName = "1.3.4"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
             useSupportLibrary = true
@@ -159,6 +159,8 @@ dependencies {
     implementation(libs.work.runtime.ktx)
     implementation(libs.glance)
     implementation(libs.glance.appwidget)
+    implementation(libs.glance.appwidget.preview)
+    implementation(libs.glance.preview)
 
     // Hilt Dependency Injection
     implementation(libs.hilt.android)

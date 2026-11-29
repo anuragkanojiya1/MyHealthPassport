@@ -100,14 +100,6 @@ fun HealthInfo(navController: NavController, healthViewModel: HealthViewModel) {
         ) {
             
             Spacer(modifier = Modifier.height(16.dp))
-            
-            Text(
-                text = stringResource(R.string.health_form_title),
-                style = MaterialTheme.typography.headlineSmall,
-                color = MaterialTheme.colorScheme.onBackground,
-                fontWeight = FontWeight.Bold,
-                modifier = Modifier.fillMaxWidth().padding(bottom = 24.dp)
-            )
 
             HealthInputField("Medical ID (Required)", medicalID, { medicalID = it })
             HealthInputField(stringResource(R.string.health_name), name, { name = it })

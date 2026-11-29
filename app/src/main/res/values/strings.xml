@@ -36,10 +36,11 @@
     <string name="nav_home">Home</string>
     <string name="nav_health_agent">Health Agent</string>
     <string name="nav_emergency_contacts">Emergency Contacts</string>
+    <string name="nav_medication">Medication</string>
     <string name="nav_health_info">Health Info</string>
     <string name="nav_get_health_info">Get Health Info</string>
     <string name="nav_medical_report_analyser">Medical Report Analyser</string>
-    <string name="nav_analytics_graphs">Analytics &amp; Graphs</string>
+    <string name="nav_analytics_graphs">Analytics</string>
     <string name="nav_settings">Settings</string>
     <string name="nav_sign_out">Sign Out</string>
     <string name="nav_community_support">Community and Support</string>

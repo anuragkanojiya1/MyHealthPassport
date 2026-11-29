@@ -84,6 +84,7 @@ fun ChartScreen(navController: NavController) {
     LaunchedEffect(Unit) {
         healthViewModel.fetchAllHealthData(context) { dataList ->
             Log.d("ChartScreen", "Fetched ${dataList.size} records from repository")
+
             bloodPressureList.clear()
             bloodSugarLevelList.clear()
             medications.clear()
@@ -220,15 +221,8 @@ fun ChartContent(
                     .padding(horizontal = horizontalPadding),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(24.dp),
-                contentPadding = PaddingValues(vertical = 24.dp)
+                contentPadding = PaddingValues(vertical = 16.dp)
             ) {
-                item {
-                    Text(
-                        text = stringResource(R.string.charts_title),
-                        style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.Bold),
-                        color = MaterialTheme.colorScheme.primary
-                    )
-                }
 
                 if (bloodPressureList.isNotEmpty()) {
                     item {

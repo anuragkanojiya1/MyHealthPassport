@@ -6,6 +6,7 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
 
     <application
         android:name=".HealthPassportApplication"
@@ -31,17 +32,6 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
 
-<!--            <intent-filter android:autoVerify="true">-->
-<!--                <action android:name="android.intent.action.VIEW" />-->
-
-<!--                <category android:name="android.intent.category.DEFAULT" />-->
-<!--                <category android:name="android.intent.category.BROWSABLE" />-->
-
-<!--                <data-->
-<!--                    android:host="myhealthpassport.vercel.app"-->
-<!--                    android:scheme="https" />-->
-<!--            </intent-filter>-->
-
             <intent-filter>
                 <action android:name="android.intent.action.SEND" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -49,6 +39,7 @@
             </intent-filter>
 
         </activity>
+
         <receiver
             android:name=".widget.HealthWidgetReceiver"
             android:exported="true">
@@ -58,6 +49,49 @@
             <meta-data
                 android:name="android.appwidget.provider"
                 android:resource="@xml/health_widget_info" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.MedicationCompactWidgetReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/medication_compact_widget_info" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.MedicationPlanWidgetReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/medication_plan_widget_info" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.MedicationAgendaWidgetReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/medication_agenda_widget_info" />
+        </receiver>
+
+        <receiver
+            android:name=".feature.medication.MedicationReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.anuragkanojiya.myhealthpassport.ACTION_MEDICATION_REMINDER" />
+                <action android:name="com.anuragkanojiya.myhealthpassport.ACTION_MARK_TAKEN" />
+                <action android:name="com.anuragkanojiya.myhealthpassport.ACTION_SNOOZE" />
+            </intent-filter>
         </receiver>
 
         <receiver
