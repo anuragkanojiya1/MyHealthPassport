@@ -12,6 +12,7 @@ import androidx.glance.GlanceId
 import androidx.glance.GlanceModifier
 import androidx.glance.action.clickable
 import androidx.glance.appwidget.GlanceAppWidget
+import androidx.glance.appwidget.SizeMode
 import androidx.glance.appwidget.action.actionStartActivity
 import androidx.glance.appwidget.cornerRadius
 import androidx.glance.appwidget.provideContent
@@ -39,6 +40,8 @@ import dagger.hilt.android.EntryPointAccessors
 import dagger.hilt.components.SingletonComponent
 
 object HealthChartWidget : GlanceAppWidget() {
+
+    override val sizeMode = SizeMode.Exact
 
     @EntryPoint
     @InstallIn(SingletonComponent::class)
@@ -215,5 +218,4 @@ fun HealthChartContentPreview() {
         )
     }
 }
-
 
