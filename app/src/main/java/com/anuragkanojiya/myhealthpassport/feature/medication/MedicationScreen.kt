@@ -26,7 +26,6 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -37,7 +36,6 @@ import androidx.core.content.ContextCompat
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
 import com.anuragkanojiya.myhealthpassport.data.local.database.MedicationEntity
-import com.anuragkanojiya.myhealthpassport.core.designsystem.theme.HealthBlue
 import com.anuragkanojiya.myhealthpassport.core.designsystem.theme.MyHealthPassportTheme
 import java.util.Calendar
 import java.util.Locale
@@ -81,7 +79,7 @@ fun MedicationContent(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color(0xFFF4F8FC))
+            .background(MaterialTheme.colorScheme.background)
     ) {
         LazyColumn(
             modifier = Modifier
@@ -134,8 +132,8 @@ fun MedicationContent(
         // Floating Action Button anchored to bottom right
         FloatingActionButton(
             onClick = { onEvent(MedicationUiEvent.ToggleAddDialog) },
-            containerColor = HealthBlue,
-            contentColor = Color.White,
+            containerColor = MaterialTheme.colorScheme.primary,
+            contentColor = MaterialTheme.colorScheme.onPrimary,
             shape = CircleShape,
             modifier = Modifier
                 .align(Alignment.BottomEnd)
@@ -182,7 +180,7 @@ fun MedicationHeader() {
                 text = "MYHEALTHPASSPORT",
                 style = MaterialTheme.typography.labelMedium,
                 fontWeight = FontWeight.Bold,
-                color = Color(0xFF0284C7),
+                color = MaterialTheme.colorScheme.primary,
                 letterSpacing = 1.sp
             )
             Spacer(modifier = Modifier.height(2.dp))
@@ -190,20 +188,20 @@ fun MedicationHeader() {
                 text = "Medication reminders",
                 style = MaterialTheme.typography.headlineMedium,
                 fontWeight = FontWeight.Bold,
-                color = Color(0xFF0F172A)
+                color = MaterialTheme.colorScheme.onSurface
             )
             Spacer(modifier = Modifier.height(2.dp))
             Text(
                 text = "Stay on track with your daily care",
                 style = MaterialTheme.typography.bodyMedium,
-                color = Color(0xFF64748B)
+                color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
 
         // Circular decorative icon/avatar matching UI design
         Surface(
             shape = CircleShape,
-            color = Color(0xFFE0F2FE),
+            color = MaterialTheme.colorScheme.primaryContainer,
             modifier = Modifier
                 .padding(top = 4.dp)
                 .size(48.dp)
@@ -212,7 +210,7 @@ fun MedicationHeader() {
                 Icon(
                     imageVector = Icons.Outlined.Medication,
                     contentDescription = null,
-                    tint = Color(0xFF0284C7),
+                    tint = MaterialTheme.colorScheme.onPrimaryContainer,
                     modifier = Modifier.size(24.dp)
                 )
             }
@@ -231,7 +229,7 @@ fun TodayAdherenceCard(
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(24.dp),
-        colors = CardDefaults.cardColors(containerColor = Color(0xFFE0F2FE)),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
     ) {
         Column(
@@ -248,19 +246,19 @@ fun TodayAdherenceCard(
                     text = "TODAY'S ADHERENCE",
                     style = MaterialTheme.typography.labelMedium,
                     fontWeight = FontWeight.Bold,
-                    color = Color(0xFF64748B),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                     letterSpacing = 0.5.sp
                 )
 
                 Surface(
                     shape = RoundedCornerShape(12.dp),
-                    color = Color(0xFFDCFCE7)
+                    color = MaterialTheme.colorScheme.secondaryContainer
                 ) {
                     Text(
                         text = "On track",
                         style = MaterialTheme.typography.labelMedium,
                         fontWeight = FontWeight.SemiBold,
-                        color = Color(0xFF166534),
+                        color = MaterialTheme.colorScheme.onSecondaryContainer,
                         modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
                     )
                 }
@@ -273,12 +271,12 @@ fun TodayAdherenceCard(
                     text = "$takenDoses",
                     fontSize = 40.sp,
                     fontWeight = FontWeight.Bold,
-                    color = Color(0xFF0F172A)
+                    color = MaterialTheme.colorScheme.onSurface
                 )
                 Text(
                     text = "  / $totalDoses doses taken",
                     style = MaterialTheme.typography.titleMedium,
-                    color = Color(0xFF64748B),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(bottom = 6.dp)
                 )
             }
@@ -291,8 +289,8 @@ fun TodayAdherenceCard(
                     .fillMaxWidth()
                     .height(8.dp)
                     .clip(RoundedCornerShape(4.dp)),
-                color = Color(0xFF0284C7),
-                trackColor = Color(0xFFCBD5E1)
+                color = MaterialTheme.colorScheme.primary,
+                trackColor = MaterialTheme.colorScheme.surfaceVariant
             )
 
             Spacer(modifier = Modifier.height(16.dp))
@@ -305,7 +303,7 @@ fun TodayAdherenceCard(
                 },
                 style = MaterialTheme.typography.bodyMedium,
                 fontWeight = FontWeight.SemiBold,
-                color = Color(0xFF0284C7)
+                color = MaterialTheme.colorScheme.primary
             )
         }
     }
@@ -324,7 +322,7 @@ fun UpNextCard(
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(24.dp),
-        colors = CardDefaults.cardColors(containerColor = Color.White),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
     ) {
         Column(
@@ -341,19 +339,19 @@ fun UpNextCard(
                     text = "UP NEXT",
                     style = MaterialTheme.typography.labelMedium,
                     fontWeight = FontWeight.Bold,
-                    color = Color(0xFF0284C7),
+                    color = MaterialTheme.colorScheme.primary,
                     letterSpacing = 0.5.sp
                 )
 
                 Surface(
                     shape = RoundedCornerShape(12.dp),
-                    color = Color(0xFFE0F2FE)
+                    color = MaterialTheme.colorScheme.primaryContainer
                 ) {
                     Text(
                         text = timeRemaining,
                         style = MaterialTheme.typography.labelMedium,
                         fontWeight = FontWeight.SemiBold,
-                        color = Color(0xFF0284C7),
+                        color = MaterialTheme.colorScheme.onPrimaryContainer,
                         modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
                     )
                 }
@@ -364,7 +362,7 @@ fun UpNextCard(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Surface(
                     shape = CircleShape,
-                    color = Color(0xFFFEF3C7),
+                    color = MaterialTheme.colorScheme.tertiaryContainer,
                     modifier = Modifier.size(44.dp)
                 ) {
                     Box(contentAlignment = Alignment.Center) {
@@ -379,7 +377,7 @@ fun UpNextCard(
                         text = medication.medicationName,
                         style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.Bold,
-                        color = Color(0xFF0F172A)
+                        color = MaterialTheme.colorScheme.onSurface
                     )
 
                     val subInfo = buildString {
@@ -393,7 +391,7 @@ fun UpNextCard(
                         Text(
                             text = subInfo,
                             style = MaterialTheme.typography.bodyMedium,
-                            color = Color(0xFF64748B)
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
 
@@ -402,7 +400,7 @@ fun UpNextCard(
                         text = "Today, ${medication.time}$daysSuffix",
                         style = MaterialTheme.typography.bodyMedium,
                         fontWeight = FontWeight.Bold,
-                        color = Color(0xFF0284C7)
+                        color = MaterialTheme.colorScheme.primary
                     )
                 }
             }
@@ -420,8 +418,8 @@ fun UpNextCard(
                         .height(44.dp),
                     shape = RoundedCornerShape(12.dp),
                     colors = ButtonDefaults.outlinedButtonColors(
-                        containerColor = Color(0xFFF1F5F9),
-                        contentColor = Color(0xFF334155)
+                        containerColor = MaterialTheme.colorScheme.surfaceVariant,
+                        contentColor = MaterialTheme.colorScheme.onSurfaceVariant
                     ),
                     border = null
                 ) {
@@ -439,8 +437,8 @@ fun UpNextCard(
                         .height(44.dp),
                     shape = RoundedCornerShape(12.dp),
                     colors = ButtonDefaults.buttonColors(
-                        containerColor = Color(0xFF10B981),
-                        contentColor = Color.White
+                        containerColor = MaterialTheme.colorScheme.primary,
+                        contentColor = MaterialTheme.colorScheme.onPrimary
                     )
                 ) {
                     Icon(
@@ -469,7 +467,7 @@ fun TodayScheduleCard(
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(24.dp),
-        colors = CardDefaults.cardColors(containerColor = Color.White),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
     ) {
         Column(
@@ -486,14 +484,14 @@ fun TodayScheduleCard(
                     text = "Today's schedule",
                     style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.Bold,
-                    color = Color(0xFF0F172A)
+                    color = MaterialTheme.colorScheme.onSurface
                 )
 
                 Text(
                     text = "View all →",
                     style = MaterialTheme.typography.labelLarge,
                     fontWeight = FontWeight.Bold,
-                    color = Color(0xFF0284C7),
+                    color = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.clickable { /* View all action */ }
                 )
             }
@@ -509,7 +507,7 @@ fun TodayScheduleCard(
                 if (index < medications.lastIndex) {
                     HorizontalDivider(
                         modifier = Modifier.padding(vertical = 10.dp),
-                        color = Color(0xFFF1F5F9)
+                        color = MaterialTheme.colorScheme.surfaceVariant
                     )
                 }
             }
@@ -534,7 +532,7 @@ fun MedicationScheduleRow(
             Icon(
                 imageVector = Icons.Default.Check,
                 contentDescription = null,
-                tint = Color(0xFF10B981),
+                tint = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.size(24.dp)
             )
         } else {
@@ -548,7 +546,7 @@ fun MedicationScheduleRow(
                 text = medication.medicationName,
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold,
-                color = Color(0xFF0F172A)
+                color = MaterialTheme.colorScheme.onSurface
             )
             val detail = buildString {
                 if (medication.dosage.isNotBlank()) append(medication.dosage)
@@ -564,33 +562,33 @@ fun MedicationScheduleRow(
             Text(
                 text = detail,
                 style = MaterialTheme.typography.bodyMedium,
-                color = Color(0xFF64748B)
+                color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
 
         if (medication.isTaken) {
             Surface(
                 shape = RoundedCornerShape(12.dp),
-                color = Color(0xFFDCFCE7)
+                color = MaterialTheme.colorScheme.secondaryContainer
             ) {
                 Text(
                     text = "Taken",
                     style = MaterialTheme.typography.labelMedium,
                     fontWeight = FontWeight.SemiBold,
-                    color = Color(0xFF166534),
+                    color = MaterialTheme.colorScheme.onSecondaryContainer,
                     modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
                 )
             }
         } else {
             Surface(
                 shape = RoundedCornerShape(12.dp),
-                color = Color(0xFFE0F2FE)
+                color = MaterialTheme.colorScheme.primaryContainer
             ) {
                 Text(
                     text = "Upcoming",
                     style = MaterialTheme.typography.labelMedium,
                     fontWeight = FontWeight.SemiBold,
-                    color = Color(0xFF0284C7),
+                    color = MaterialTheme.colorScheme.onPrimaryContainer,
                     modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
                 )
             }
@@ -600,7 +598,7 @@ fun MedicationScheduleRow(
             Icon(
                 imageVector = Icons.Default.Delete,
                 contentDescription = "Delete",
-                tint = Color(0xFF94A3B8),
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.size(18.dp)
             )
         }
@@ -649,13 +647,13 @@ fun AddMedicationDialog(
     AlertDialog(
         onDismissRequest = onDismiss,
         shape = RoundedCornerShape(24.dp),
-        containerColor = Color.White,
+        containerColor = MaterialTheme.colorScheme.surface,
         title = {
             Text(
                 text = "Add Medication",
                 style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.Bold,
-                color = Color(0xFF0F172A)
+                color = MaterialTheme.colorScheme.onSurface
             )
         },
         text = {
@@ -696,7 +694,7 @@ fun AddMedicationDialog(
                             Icon(
                                 imageVector = Icons.Default.AccessTime,
                                 contentDescription = "Select Time",
-                                tint = HealthBlue
+                                tint = MaterialTheme.colorScheme.primary
                             )
                         }
                     },
@@ -720,7 +718,7 @@ fun AddMedicationDialog(
                 Text(
                     text = "Reminder Days",
                     style = MaterialTheme.typography.labelLarge,
-                    color = Color(0xFF64748B),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(top = 4.dp)
                 )
 
@@ -736,8 +734,8 @@ fun AddMedicationDialog(
                         },
                         label = { Text("Everyday", fontSize = 12.sp) },
                         colors = FilterChipDefaults.filterChipColors(
-                            selectedContainerColor = Color(0xFFE0F2FE),
-                            selectedLabelColor = Color(0xFF0284C7)
+                            selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
+                            selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer
                         )
                     )
 
@@ -746,8 +744,8 @@ fun AddMedicationDialog(
                         onClick = { isEveryday = false },
                         label = { Text("Specific Days", fontSize = 12.sp) },
                         colors = FilterChipDefaults.filterChipColors(
-                            selectedContainerColor = Color(0xFFE0F2FE),
-                            selectedLabelColor = Color(0xFF0284C7)
+                            selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
+                            selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer
                         )
                     )
                 }
@@ -771,10 +769,10 @@ fun AddMedicationDialog(
                                 },
                                 label = { Text(day, fontSize = 11.sp) },
                                 colors = FilterChipDefaults.filterChipColors(
-                                    selectedContainerColor = HealthBlue,
-                                    selectedLabelColor = Color.White,
-                                    containerColor = Color(0xFFF1F5F9),
-                                    labelColor = Color(0xFF475569)
+                                    selectedContainerColor = MaterialTheme.colorScheme.primary,
+                                    selectedLabelColor = MaterialTheme.colorScheme.onPrimary,
+                                    containerColor = MaterialTheme.colorScheme.surfaceVariant,
+                                    labelColor = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
                             )
                         }
@@ -785,7 +783,7 @@ fun AddMedicationDialog(
                 Text(
                     text = "Time of Day Icon",
                     style = MaterialTheme.typography.labelLarge,
-                    color = Color(0xFF64748B),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(top = 4.dp)
                 )
 
@@ -805,8 +803,8 @@ fun AddMedicationDialog(
                             onClick = { iconType = key },
                             label = { Text(label, fontSize = 12.sp) },
                             colors = FilterChipDefaults.filterChipColors(
-                                selectedContainerColor = Color(0xFFE0F2FE),
-                                selectedLabelColor = Color(0xFF0284C7)
+                                selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
+                                selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer
                             )
                         )
                     }
@@ -825,7 +823,7 @@ fun AddMedicationDialog(
                         onAddMedication(name, dosage, time, instructions, iconType, computedDays)
                     }
                 },
-                colors = ButtonDefaults.buttonColors(containerColor = HealthBlue),
+                colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary),
                 shape = RoundedCornerShape(12.dp)
             ) {
                 Text("Add Medication", fontWeight = FontWeight.Bold)
@@ -833,7 +831,7 @@ fun AddMedicationDialog(
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text("Cancel", color = Color(0xFF64748B))
+                Text("Cancel", color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
     )

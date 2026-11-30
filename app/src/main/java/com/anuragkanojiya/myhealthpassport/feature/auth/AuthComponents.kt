@@ -51,7 +51,7 @@ fun SocialLoginButton(
         modifier = Modifier
             .size(60.dp)
             .clip(RoundedCornerShape(12.dp))
-            .background(Color(0xFFF8F7F7))
+            .background(MaterialTheme.colorScheme.surfaceVariant)
             .padding(12.dp)
             .clickable(onClick = onClick),
         contentAlignment = Alignment.Center
@@ -108,7 +108,7 @@ fun GoogleSignInButton(
                 containerColor = MaterialTheme.colorScheme.background
             ),
             shape = RoundedCornerShape(24.dp),
-            border = BorderStroke(1.dp, Color.LightGray.copy(alpha = 0.5f))
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.5f))
         ) {
             if (isGoogleLoading) {
 

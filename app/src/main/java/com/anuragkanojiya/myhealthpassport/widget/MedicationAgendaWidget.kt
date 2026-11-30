@@ -3,7 +3,6 @@ package com.anuragkanojiya.myhealthpassport.widget
 import android.content.Context
 import android.content.Intent
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.glance.GlanceId
@@ -18,7 +17,6 @@ import androidx.glance.appwidget.action.actionStartActivity
 import androidx.glance.appwidget.cornerRadius
 import androidx.glance.appwidget.provideContent
 import androidx.glance.background
-import androidx.glance.color.ColorProvider
 import androidx.glance.layout.Alignment
 import androidx.glance.layout.Box
 import androidx.glance.layout.Column
@@ -35,6 +33,19 @@ import androidx.glance.text.TextStyle
 import com.anuragkanojiya.myhealthpassport.MainActivity
 import com.anuragkanojiya.myhealthpassport.R
 import com.anuragkanojiya.myhealthpassport.data.local.database.MedicationEntity
+import com.anuragkanojiya.myhealthpassport.core.designsystem.theme.WidgetBackground
+import com.anuragkanojiya.myhealthpassport.core.designsystem.theme.WidgetButtonContent
+import com.anuragkanojiya.myhealthpassport.core.designsystem.theme.WidgetFooter
+import com.anuragkanojiya.myhealthpassport.core.designsystem.theme.WidgetInactive
+import com.anuragkanojiya.myhealthpassport.core.designsystem.theme.WidgetMedicationCard
+import com.anuragkanojiya.myhealthpassport.core.designsystem.theme.WidgetPrimary
+import com.anuragkanojiya.myhealthpassport.core.designsystem.theme.WidgetSubtitle
+import com.anuragkanojiya.myhealthpassport.core.designsystem.theme.WidgetSuccessBackground
+import com.anuragkanojiya.myhealthpassport.core.designsystem.theme.WidgetSuccessText
+import com.anuragkanojiya.myhealthpassport.core.designsystem.theme.WidgetTaken
+import com.anuragkanojiya.myhealthpassport.core.designsystem.theme.WidgetTitle
+import com.anuragkanojiya.myhealthpassport.core.designsystem.theme.WidgetUpcomingBackground
+import com.anuragkanojiya.myhealthpassport.core.designsystem.theme.WidgetUpcomingText
 
 class MedicationAgendaWidgetReceiver : GlanceAppWidgetReceiver() {
     override val glanceAppWidget = MedicationAgendaWidget
@@ -64,10 +75,10 @@ fun AgendaWidgetContent(
     medications: List<MedicationEntity>,
     dataAvailable: Boolean = true
 ) {
-    val backgroundColor = ColorProvider(day = Color(0xFFFFFFFF), night = Color(0xFF151C28))
-    val titleColor = ColorProvider(day = Color(0xFF0F172A), night = Color(0xFFFFFFFF))
-    val subtitleColor = ColorProvider(day = Color(0xFF64748B), night = Color(0xFF94A3B8))
-    val footerColor = ColorProvider(day = Color(0xFF94A3B8), night = Color(0xFF64748B))
+    val backgroundColor = WidgetBackground
+    val titleColor = WidgetTitle
+    val subtitleColor = WidgetSubtitle
+    val footerColor = WidgetFooter
 
     Column(
         modifier = GlanceModifier
@@ -144,19 +155,19 @@ fun AgendaWidgetContent(
 
 @Composable
 fun AgendaRow(med: MedicationEntity, isNextDose: Boolean) {
-    val titleColor = ColorProvider(day = Color(0xFF0F172A), night = Color(0xFFFFFFFF))
-    val subtitleColor = ColorProvider(day = Color(0xFF64748B), night = Color(0xFF94A3B8))
-    val takenBadgeBg = ColorProvider(day = Color(0xFFDCFCE7), night = Color(0xFF14532D))
-    val takenBadgeText = ColorProvider(day = Color(0xFF166534), night = Color(0xFF86EFAC))
-    val upcomingBadgeBg = ColorProvider(day = Color(0xFFF1F5F9), night = Color(0xFF334155))
-    val upcomingBadgeText = ColorProvider(day = Color(0xFF475569), night = Color(0xFF94A3B8))
+    val titleColor = WidgetTitle
+    val subtitleColor = WidgetSubtitle
+    val takenBadgeBg = WidgetSuccessBackground
+    val takenBadgeText = WidgetSuccessText
+    val upcomingBadgeBg = WidgetUpcomingBackground
+    val upcomingBadgeText = WidgetUpcomingText
 
     if (isNextDose) {
         // Active "Take now" highlighted card container
-        val cardBg = ColorProvider(day = Color(0xFFF0F9FF), night = Color(0xFF1E293B))
-        val accentColor = ColorProvider(day = Color(0xFF0284C7), night = Color(0xFF38BDF8))
-        val buttonBg = ColorProvider(day = Color(0xFF0284C7), night = Color(0xFF38BDF8))
-        val buttonText = ColorProvider(day = Color.White, night = Color(0xFF0F172A))
+        val cardBg = WidgetMedicationCard
+        val accentColor = WidgetPrimary
+        val buttonBg = WidgetPrimary
+        val buttonText = WidgetButtonContent
 
         Box(
             modifier = GlanceModifier
@@ -246,9 +257,9 @@ fun AgendaRow(med: MedicationEntity, isNextDose: Boolean) {
         ) {
             val iconStr = if (med.isTaken) "✓" else "○"
             val iconColor = if (med.isTaken) {
-                ColorProvider(day = Color(0xFF10B981), night = Color(0xFF34D399))
+                WidgetTaken
             } else {
-                ColorProvider(day = Color(0xFF94A3B8), night = Color(0xFF64748B))
+                WidgetInactive
             }
 
             Text(

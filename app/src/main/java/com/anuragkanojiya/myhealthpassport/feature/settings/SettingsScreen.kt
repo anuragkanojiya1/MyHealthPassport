@@ -380,9 +380,9 @@ private fun SettingsToggleItem(
                 checked = checked, 
                 onCheckedChange = onCheckedChange,
                 colors = SwitchDefaults.colors(
-                    checkedThumbColor = Color.White,
+                    checkedThumbColor = MaterialTheme.colorScheme.onPrimary,
                     checkedTrackColor = HealthBlue,
-                    uncheckedThumbColor = Color.White,
+                    uncheckedThumbColor = MaterialTheme.colorScheme.surface,
                     uncheckedTrackColor = MaterialTheme.colorScheme.surfaceVariant
                 )
             )

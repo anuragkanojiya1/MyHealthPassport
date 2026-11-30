@@ -213,7 +213,7 @@ fun AgentScreen(
                             .background(gradient, shape = RoundedCornerShape(12.dp))
                             .heightIn(min = 56.dp),
                         containerColor = Color.Transparent,
-                        contentColor = Color.White,
+                        contentColor = MaterialTheme.colorScheme.onPrimary,
                         elevation = FloatingActionButtonDefaults.elevation(0.dp, 0.dp)
                     ) {
                         Text(text = stringResource(R.string.agent_get_plan))
@@ -277,7 +277,7 @@ fun AgentScreen(
                         Icon(
                             imageVector = if (isExpanded) Icons.Filled.Close else Icons.Default.Add,
                             contentDescription = "Toggle add info",
-                            tint = Color.White
+                            tint = MaterialTheme.colorScheme.onPrimary
                         )
                     }
 
@@ -306,7 +306,7 @@ fun AgentScreen(
                                     agentViewModel.sendQueryToAgent(queryAdd + query)
                                 },
                                 containerColor = Color.Transparent,
-                                contentColor = Color.White,
+                                contentColor = MaterialTheme.colorScheme.onPrimary,
                                 modifier = Modifier.background(
                                     brush = gradient,
                                     shape = RoundedCornerShape(12.dp)

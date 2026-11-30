@@ -66,7 +66,11 @@ fun FlipAnimation1() {
     val zAxisDistance = 10f //distance between camera and Card
 
     val frontColor by animateColorAsState(
-        targetValue = if (isCardFlipped) Color(0xFF789FFF) else Color(0xFF282A31),
+        targetValue = if (isCardFlipped) {
+            MaterialTheme.colorScheme.primaryContainer
+        } else {
+            MaterialTheme.colorScheme.surfaceVariant
+        },
         animationSpec = tween(durationMillis = animDuration, easing = EaseInOut),
         label = ""
     )

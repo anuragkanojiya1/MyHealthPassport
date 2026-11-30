@@ -169,7 +169,7 @@ fun SignInScreen(navController: NavController, auth: FirebaseAuth) {
             enabled = !isLoading
         ) {
             if (isLoading) {
-                CircularProgressIndicator(color = Color.White, modifier = Modifier.size(24.dp))
+                CircularProgressIndicator(color = MaterialTheme.colorScheme.onPrimary, modifier = Modifier.size(24.dp))
             } else {
                 Text(stringResource(R.string.auth_login), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
             }

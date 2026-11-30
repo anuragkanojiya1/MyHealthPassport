@@ -329,9 +329,9 @@ fun ChartCard(
                     contentAlignment = Alignment.Center
                 ) {
                     if (isLoading) {
-                        CircularProgressIndicator(modifier = Modifier.size(24.dp), color = Color.White)
+                        CircularProgressIndicator(modifier = Modifier.size(24.dp), color = MaterialTheme.colorScheme.onPrimary)
                     } else {
-                        Text(stringResource(R.string.report_get_ai_insights), color = Color.White, fontWeight = FontWeight.Bold)
+                        Text(stringResource(R.string.report_get_ai_insights), color = MaterialTheme.colorScheme.onPrimary, fontWeight = FontWeight.Bold)
                     }
                 }
             }
@@ -403,13 +403,13 @@ fun BloodPressureChart(bloodPressureList: List<Triple<Timestamp, Int, Int>>) {
                 // Threshold line for Systolic (130 mmHg)
                 Line(
                     List(pointsSystolic.size) { i -> Point(i.toFloat(), (130f - minBP) / stepSize) },
-                    LineStyle(color = Color.Red.copy(alpha = 0.4f), lineType = LineType.Straight()),
+                    LineStyle(color = MaterialTheme.colorScheme.error.copy(alpha = 0.4f), lineType = LineType.Straight()),
                     null, null, null
                 ),
                 // Threshold line for Diastolic (80 mmHg)
                 Line(
                     List(pointsDiastolic.size) { i -> Point(i.toFloat(), (80f - minBP) / stepSize) },
-                    LineStyle(color = Color.Red.copy(alpha = 0.4f), lineType = LineType.Straight()),
+                    LineStyle(color = MaterialTheme.colorScheme.error.copy(alpha = 0.4f), lineType = LineType.Straight()),
                     null, null, null
                 )
             )
@@ -488,7 +488,7 @@ fun BloodSugarChart(bloodSugarLevelList: List<Pair<Timestamp, Int>>) {
                 // Threshold line at 140 mg/dL (Normal post-meal limit)
                 Line(
                     List(points.size) { i -> Point(i.toFloat(), (140f - minVal) / stepSize) },
-                    LineStyle(color = Color.Red.copy(alpha = 0.4f), lineType = LineType.Straight()),
+                    LineStyle(color = MaterialTheme.colorScheme.error.copy(alpha = 0.4f), lineType = LineType.Straight()),
                     null,
                     null,
                     null
@@ -496,7 +496,7 @@ fun BloodSugarChart(bloodSugarLevelList: List<Pair<Timestamp, Int>>) {
                 // Threshold line at 100 mg/dL (Normal fasting limit)
                 Line(
                     List(points.size) { i -> Point(i.toFloat(), (100f - minVal) / stepSize) },
-                    LineStyle(color = Color.Red.copy(alpha = 0.4f), lineType = LineType.Straight()),
+                    LineStyle(color = MaterialTheme.colorScheme.error.copy(alpha = 0.4f), lineType = LineType.Straight()),
                     null,
                     null,
                     null
@@ -550,7 +550,7 @@ fun MedicationPieChart(medications: Map<String, Int>) {
     }
 
     val pieSlices = medications.map {
-        PieChartData.Slice(it.key, it.value.toFloat(), colorMap[it.key] ?: Color.Gray)
+        PieChartData.Slice(it.key, it.value.toFloat(), colorMap[it.key] ?: MaterialTheme.colorScheme.outline)
     }
 
     val pieChartConfig = PieChartConfig(
@@ -576,7 +576,7 @@ fun MedicationPieChart(medications: Map<String, Int>) {
                 Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(4.dp)) {
                     Box(modifier = Modifier
                         .size(12.dp)
-                        .background(colorMap[medication] ?: Color.Gray, CircleShape))
+                        .background(colorMap[medication] ?: MaterialTheme.colorScheme.outline, CircleShape))
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
                         text = "$medication: ${medications[medication]}", 

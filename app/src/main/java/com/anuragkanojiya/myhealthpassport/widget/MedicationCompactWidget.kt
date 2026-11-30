@@ -3,7 +3,6 @@ package com.anuragkanojiya.myhealthpassport.widget
 import android.content.Context
 import android.content.Intent
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.glance.GlanceId
@@ -19,7 +18,6 @@ import androidx.glance.appwidget.action.actionStartActivity
 import androidx.glance.appwidget.cornerRadius
 import androidx.glance.appwidget.provideContent
 import androidx.glance.background
-import androidx.glance.color.ColorProvider
 import androidx.glance.layout.Alignment
 import androidx.glance.layout.Box
 import androidx.glance.layout.Column
@@ -35,6 +33,12 @@ import androidx.glance.text.TextStyle
 import com.anuragkanojiya.myhealthpassport.MainActivity
 import com.anuragkanojiya.myhealthpassport.R
 import com.anuragkanojiya.myhealthpassport.data.local.database.MedicationEntity
+import com.anuragkanojiya.myhealthpassport.core.designsystem.theme.WidgetBackground
+import com.anuragkanojiya.myhealthpassport.core.designsystem.theme.WidgetButtonContent
+import com.anuragkanojiya.myhealthpassport.core.designsystem.theme.WidgetPrimary
+import com.anuragkanojiya.myhealthpassport.core.designsystem.theme.WidgetProgressTrack
+import com.anuragkanojiya.myhealthpassport.core.designsystem.theme.WidgetSubtitle
+import com.anuragkanojiya.myhealthpassport.core.designsystem.theme.WidgetTitle
 
 class MedicationCompactWidgetReceiver : GlanceAppWidgetReceiver() {
     override val glanceAppWidget = MedicationCompactWidget
@@ -72,13 +76,13 @@ fun CompactWidgetContent(
     dataAvailable: Boolean = true
 ) {
     val progress = if (totalCount > 0) takenCount.toFloat() / totalCount else 0f
-    val backgroundColor = ColorProvider(day = Color(0xFFFFFFFF), night = Color(0xFF151C28))
-    val titleColor = ColorProvider(day = Color(0xFF0F172A), night = Color(0xFFFFFFFF))
-    val subtitleColor = ColorProvider(day = Color(0xFF64748B), night = Color(0xFF94A3B8))
-    val primaryAccentColor = ColorProvider(day = Color(0xFF0284C7), night = Color(0xFF38BDF8))
-    val progressBgColor = ColorProvider(day = Color(0xFFE2E8F0), night = Color(0xFF1E293B))
-    val buttonBgColor = ColorProvider(day = Color(0xFF0284C7), night = Color(0xFF38BDF8))
-    val buttonTextColor = ColorProvider(day = Color.White, night = Color(0xFF0F172A))
+    val backgroundColor = WidgetBackground
+    val titleColor = WidgetTitle
+    val subtitleColor = WidgetSubtitle
+    val primaryAccentColor = WidgetPrimary
+    val progressBgColor = WidgetProgressTrack
+    val buttonBgColor = WidgetPrimary
+    val buttonTextColor = WidgetButtonContent
 
     Column(
         modifier = GlanceModifier

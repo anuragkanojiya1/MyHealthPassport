@@ -215,11 +215,11 @@ fun HealthInfo(navController: NavController, healthViewModel: HealthViewModel) {
                     .background(gradient, RoundedCornerShape(12.dp)),
                 shape = RoundedCornerShape(12.dp),
                 colors = ButtonDefaults.buttonColors(containerColor = Color.Transparent,
-                    contentColor = Color.White),
+                    contentColor = MaterialTheme.colorScheme.onPrimary),
                 enabled = !isSaving
             ) {
                 if (isSaving) {
-                    CircularProgressIndicator(color = Color.White, modifier = Modifier.size(24.dp))
+                    CircularProgressIndicator(color = MaterialTheme.colorScheme.onPrimary, modifier = Modifier.size(24.dp))
                 } else {
                     Text(stringResource(R.string.health_save_button), fontSize = 16.sp, fontWeight = FontWeight.Bold)
                 }

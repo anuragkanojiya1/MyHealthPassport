@@ -120,12 +120,12 @@ fun NavigationDrawer(
                                 .fillMaxWidth(0.8f)
                                 .aspectRatio(1f)
                                 .clip(CircleShape)
-                                .background(Color.White.copy(alpha = 0.2f))
+                                .background(MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.2f))
                         )
                         Spacer(modifier = Modifier.heightIn(max = 16.dp))
                         Text(
                             text = Firebase.auth.currentUser?.displayName ?: "MyHealthPassport",
-                            color = Color.White,
+                            color = MaterialTheme.colorScheme.onPrimary,
                             style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold),
                             fontSize = 22.sp
                         )

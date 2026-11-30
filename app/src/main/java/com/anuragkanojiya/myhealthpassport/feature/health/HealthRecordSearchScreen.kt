@@ -133,7 +133,7 @@ fun GetHealthInfo(navController: NavController, healthViewModel: HealthViewModel
                         .heightIn(min = 48.dp, max = 56.dp)
                         .background(brush = gradient, shape = RoundedCornerShape(12.dp)),
                     containerColor = Color.Transparent,
-                    contentColor = Color.White,
+                    contentColor = MaterialTheme.colorScheme.onPrimary,
                     elevation = FloatingActionButtonDefaults.elevation(0.dp)
                 ) {
                     Text(stringResource(R.string.health_get_data_button), fontWeight = FontWeight.Bold)
@@ -228,7 +228,7 @@ fun GetHealthInfo(navController: NavController, healthViewModel: HealthViewModel
                         .heightIn(min = 48.dp, max = 54.dp)
                         .background(brush = gradient, shape = RoundedCornerShape(12.dp)),
                     containerColor = Color.Transparent,
-                    contentColor = Color.White,
+                    contentColor = MaterialTheme.colorScheme.onPrimary,
                     elevation = FloatingActionButtonDefaults.elevation(0.dp)
                 ) {
                     Text(stringResource(R.string.health_view_summary), fontWeight = FontWeight.Bold)
@@ -244,11 +244,16 @@ fun GetHealthInfo(navController: NavController, healthViewModel: HealthViewModel
                         .fillMaxWidth()
                         .heightIn(min = 48.dp, max = 54.dp)
                         .background(
-                            brush = Brush.horizontalGradient(listOf(Color(0xFFFF5252), Color(0xFFFF1744))), 
+                            brush = Brush.horizontalGradient(
+                                listOf(
+                                    MaterialTheme.colorScheme.error,
+                                    MaterialTheme.colorScheme.error.copy(alpha = 0.8f)
+                                )
+                            ),
                             shape = RoundedCornerShape(12.dp)
                         ),
                     containerColor = Color.Transparent,
-                    contentColor = Color.White,
+                    contentColor = MaterialTheme.colorScheme.onError,
                     elevation = FloatingActionButtonDefaults.elevation(0.dp)
                 ) {
                     Text(stringResource(R.string.health_delete_record), fontWeight = FontWeight.Bold)

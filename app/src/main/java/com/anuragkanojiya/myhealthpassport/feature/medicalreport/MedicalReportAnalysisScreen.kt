@@ -235,7 +235,7 @@ fun HealthAiScreen(
                             Icon(
                                 imageVector = if (bitmap != null) Icons.Default.CheckCircle else Icons.Default.CloudUpload,
                                 contentDescription = null,
-                                tint = if (bitmap != null) Color(0xFF4CAF50) else HealthBlue,
+                                tint = MaterialTheme.colorScheme.primary,
                                 modifier = Modifier.size(48.dp)
                             )
                             Spacer(Modifier.height(12.dp))
@@ -658,7 +658,15 @@ fun FeatureCard(
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .background(if (enabled) gradient else Brush.linearGradient(listOf(Color.LightGray, Color.Gray)))
+                .background(
+                    if (enabled) gradient
+                    else Brush.linearGradient(
+                        listOf(
+                            MaterialTheme.colorScheme.surfaceVariant,
+                            MaterialTheme.colorScheme.outline
+                        )
+                    )
+                )
                 .clickable(enabled = enabled, onClick = onClick)
                 .padding(16.dp)
         ) {
@@ -667,13 +675,13 @@ fun FeatureCard(
                     modifier = Modifier
                         .size(36.dp)
                         .clip(CircleShape)
-                        .background(Color.White.copy(alpha = 0.2f)),
+                        .background(MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.2f)),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
                         imageVector = icon,
                         contentDescription = null,
-                        tint = Color.White
+                        tint = MaterialTheme.colorScheme.onPrimary
                     )
                 }
 
@@ -681,20 +689,20 @@ fun FeatureCard(
                     text = title,
                     fontWeight = FontWeight.Bold,
                     fontSize = 16.sp,
-                    color = Color.White
+                    color = MaterialTheme.colorScheme.onPrimary
                 )
 
                 Text(
                     text = description,
                     fontSize = 13.sp,
-                    color = Color.White.copy(alpha = 0.9f),
+                    color = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.9f),
                     lineHeight = 18.sp
                 )
             }
 
             if (!enabled) {
                 Box(
-                    modifier = Modifier.fillMaxSize().background(Color.White.copy(alpha = 0.1f)),
+                    modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.1f)),
                     contentAlignment = Alignment.Center
                 ) {
                 }
@@ -712,7 +720,7 @@ fun InfoItem(text: String) {
         Icon(
             imageVector = Icons.Default.Check,
             contentDescription = null,
-            tint = Color(0xFF4CAF50),
+            tint = MaterialTheme.colorScheme.primary,
             modifier = Modifier.size(20.dp)
         )
         Spacer(Modifier.width(12.dp))

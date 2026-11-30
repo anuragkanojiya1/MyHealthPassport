@@ -1,6 +1,7 @@
 package com.anuragkanojiya.myhealthpassport.core.designsystem.theme
 
 import androidx.compose.ui.graphics.Color
+import androidx.glance.color.ColorProvider
 
 // Light Theme Colors
 val LightPrimary = Color(0xFF0061A4)
@@ -63,3 +64,22 @@ val DarkOutline = Color(0xFF8D9199)
 // Brand specific (e.g. for gradients)
 val HealthBlue = Color(0xFF00BCD4)
 val HealthBlueDark = Color(0xFF1E88E5)
+
+// Glance widgets cannot read MaterialTheme, so keep their day/night palette centralized here.
+val WidgetBackground = ColorProvider(day = Color(0xFFFFFFFF), night = Color(0xFF151C28))
+val WidgetTitle = ColorProvider(day = Color(0xFF0F172A), night = Color(0xFFFFFFFF))
+val WidgetSubtitle = ColorProvider(day = Color(0xFF64748B), night = Color(0xFF94A3B8))
+val WidgetFooter = ColorProvider(day = Color(0xFF94A3B8), night = Color(0xFF64748B))
+val WidgetPrimary = ColorProvider(day = Color(0xFF0284C7), night = Color(0xFF38BDF8))
+val WidgetProgressTrack = ColorProvider(day = Color(0xFFE2E8F0), night = Color(0xFF1E293B))
+val WidgetButtonContent = ColorProvider(day = Color(0xFFFFFFFF), night = Color(0xFF0F172A))
+val WidgetSuccessBackground = ColorProvider(day = Color(0xFFDCFCE7), night = Color(0xFF14532D))
+val WidgetSuccessText = ColorProvider(day = Color(0xFF166534), night = Color(0xFF86EFAC))
+val WidgetUpcomingBackground = ColorProvider(day = Color(0xFFF1F5F9), night = Color(0xFF334155))
+val WidgetUpcomingText = ColorProvider(day = Color(0xFF475569), night = Color(0xFF94A3B8))
+val WidgetMedicationCard = ColorProvider(day = Color(0xFFF0F9FF), night = Color(0xFF1E293B))
+val WidgetTaken = ColorProvider(day = Color(0xFF10B981), night = Color(0xFF34D399))
+val WidgetInactive = ColorProvider(day = Color(0xFF94A3B8), night = Color(0xFF64748B))
+val WidgetBloodPressure = ColorProvider(day = Color(0xFFD32F2F), night = Color(0xFFFF6B6B))
+val WidgetBloodSugar = ColorProvider(day = Color(0xFFD97706), night = Color(0xFFFFD93D))
+val WidgetMedication = ColorProvider(day = Color(0xFF2E7D32), night = Color(0xFF6BCB77))

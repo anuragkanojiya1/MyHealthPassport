@@ -145,7 +145,7 @@ fun ApiKeySettingsScreen(
                     },
                     trailingIcon = {
                         if (state.isSaved) {
-                            Icon(Icons.Default.CheckCircle, "Saved", tint = Color(0xFF4CAF50))
+                            Icon(Icons.Default.CheckCircle, "Saved", tint = MaterialTheme.colorScheme.primary)
                         }
                     },
                     colors = OutlinedTextFieldDefaults.colors(
@@ -173,10 +173,10 @@ fun ApiKeySettingsScreen(
                     enabled = !state.isLoading
                 ) {
                     if (state.isLoading) {
-                        CircularProgressIndicator(modifier = Modifier.size(24.dp), color = Color.White)
+                        CircularProgressIndicator(modifier = Modifier.size(24.dp), color = MaterialTheme.colorScheme.onPrimary)
                     } else {
                         Text(stringResource(R.string.api_key_save_continue), fontSize = 16.sp, fontWeight = FontWeight.Bold,
-                            color = Color.White)
+                            color = MaterialTheme.colorScheme.onPrimary)
                     }
                 }
 

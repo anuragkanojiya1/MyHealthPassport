@@ -3,7 +3,6 @@ package com.anuragkanojiya.myhealthpassport.widget
 import android.content.Context
 import android.content.Intent
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.graphics.Color
 import androidx.glance.GlanceTheme
 import androidx.glance.LocalContext
 import androidx.glance.LocalSize
@@ -19,7 +18,6 @@ import androidx.glance.appwidget.action.actionStartActivity
 import androidx.glance.appwidget.cornerRadius
 import androidx.glance.appwidget.provideContent
 import androidx.glance.background
-import androidx.glance.color.ColorProvider
 import androidx.glance.layout.Alignment
 import androidx.glance.layout.Column
 import androidx.glance.layout.Spacer
@@ -40,6 +38,12 @@ import dagger.hilt.EntryPoint
 import dagger.hilt.InstallIn
 import dagger.hilt.android.EntryPointAccessors
 import dagger.hilt.components.SingletonComponent
+import com.anuragkanojiya.myhealthpassport.core.designsystem.theme.WidgetBackground
+import com.anuragkanojiya.myhealthpassport.core.designsystem.theme.WidgetBloodPressure
+import com.anuragkanojiya.myhealthpassport.core.designsystem.theme.WidgetBloodSugar
+import com.anuragkanojiya.myhealthpassport.core.designsystem.theme.WidgetMedication
+import com.anuragkanojiya.myhealthpassport.core.designsystem.theme.WidgetPrimary
+import com.anuragkanojiya.myhealthpassport.core.designsystem.theme.WidgetSubtitle
 
 object HealthChartWidget : GlanceAppWidget() {
 
@@ -88,30 +92,12 @@ fun HealthChartContent(
     val titleFontSize = if (isCompact) 15.sp else 19.sp
     val detailFontSize = if (isCompact) 12.sp else 15.sp
 
-    val backgroundColor = ColorProvider(
-        day = Color(0xFFFFFFFF),
-        night = Color(0xFF151C28)
-    )
-    val subtitleColor = ColorProvider(
-        day = Color(0xFF64748B),
-        night = Color(0xFF94A3B8)
-    )
-    val primaryAccentColor = ColorProvider(
-        day = Color(0xFF0284C7),
-        night = Color(0xFF38BDF8)
-    )
-    val bpColor = ColorProvider(
-        day = Color(0xFFD32F2F),
-        night = Color(0xFFFF6B6B)
-    )
-    val sugarColor = ColorProvider(
-        day = Color(0xFFD97706),
-        night = Color(0xFFFFD93D)
-    )
-    val medsColor = ColorProvider(
-        day = Color(0xFF2E7D32),
-        night = Color(0xFF6BCB77)
-    )
+    val backgroundColor = WidgetBackground
+    val subtitleColor = WidgetSubtitle
+    val primaryAccentColor = WidgetPrimary
+    val bpColor = WidgetBloodPressure
+    val sugarColor = WidgetBloodSugar
+    val medsColor = WidgetMedication
 
     Column(
         modifier = GlanceModifier
