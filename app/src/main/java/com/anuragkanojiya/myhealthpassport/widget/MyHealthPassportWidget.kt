@@ -41,7 +41,7 @@ import dagger.hilt.components.SingletonComponent
 
 object HealthChartWidget : GlanceAppWidget() {
 
-    override val sizeMode = SizeMode.Exact
+    override val sizeMode = SizeMode.Single
 
     @EntryPoint
     @InstallIn(SingletonComponent::class)

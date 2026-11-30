@@ -44,7 +44,7 @@ class MedicationPlanWidgetReceiver : GlanceAppWidgetReceiver() {
 
 object MedicationPlanWidget : GlanceAppWidget() {
 
-    override val sizeMode = SizeMode.Exact
+    override val sizeMode = SizeMode.Single
 
     override suspend fun provideGlance(context: Context, id: GlanceId) {
         val medsFromDb = try {
