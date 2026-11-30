@@ -5,7 +5,6 @@ import androidx.compose.animation.core.EaseInOut
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -45,7 +44,6 @@ import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -54,6 +52,7 @@ import androidx.compose.ui.tooling.preview.PreviewScreenSizes
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
+import coil3.compose.AsyncImage
 import com.anuragkanojiya.myhealthpassport.R
 import com.anuragkanojiya.myhealthpassport.navigation.Screen
 import com.anuragkanojiya.myhealthpassport.core.designsystem.theme.HealthBlue
@@ -175,8 +174,8 @@ fun HomeScreen(navController: NavController) {
                     .clickable { isCardFlipped = !isCardFlipped }
             ) {
 
-                Image(
-                    painter = painterResource(id = R.drawable.handsmedicaldoctor),
+                AsyncImage(
+                    model = R.drawable.handsmedicaldoctor,
                     contentDescription = "Front Image",
                     modifier = Modifier
                         .fillMaxSize()
@@ -184,8 +183,8 @@ fun HomeScreen(navController: NavController) {
                     contentScale = ContentScale.Crop
                 )
 
-                Image(
-                    painter = painterResource(id = R.drawable.onlinedoctor),
+                AsyncImage(
+                    model = R.drawable.onlinedoctor,
                     contentDescription = "Back Image",
                     modifier = Modifier
                         .fillMaxSize()
@@ -299,8 +298,8 @@ fun HomeScreen(navController: NavController) {
                             .aspectRatio(1f),
                         shape = RoundedCornerShape(20.dp)
                     ) {
-                        Image(
-                            painter = painterResource(id = R.drawable.picturedoctorwithstethoscope),
+                        AsyncImage(
+                            model = R.drawable.picturedoctorwithstethoscope,
                             contentDescription = "Doctor",
                             modifier = Modifier.fillMaxSize(),
                             contentScale = ContentScale.FillBounds
@@ -330,8 +329,8 @@ fun HomeScreen(navController: NavController) {
                             .aspectRatio(1f),
                         shape = RoundedCornerShape(20.dp)
                     ) {
-                        Image(
-                            painter = painterResource(id = R.drawable.groupmedicalstaff),
+                        AsyncImage(
+                            model = R.drawable.groupmedicalstaff,
                             contentDescription = "Medical Staff",
                             modifier = Modifier.fillMaxSize(),
                             contentScale = ContentScale.FillBounds

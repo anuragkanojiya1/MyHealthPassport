@@ -1,6 +1,7 @@
 package com.anuragkanojiya.myhealthpassport.feature.health
 
 import android.content.Context
+import android.util.Log
 import android.widget.Toast
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -85,7 +86,11 @@ class HealthViewModel @Inject constructor(
             val result = repository.deleteHealthData(medicalID)
             result.onSuccess {
                 Toast.makeText(context, context.getString(R.string.health_deleted_successfully), Toast.LENGTH_SHORT).show()
-                runCatching { HealthChartWidget.updateAll(context) }
+                try {
+                    HealthChartWidget.updateAll(context)
+                } catch (exception: Exception) {
+                    Log.e("HealthViewModel", "Unable to refresh health widget", exception)
+                }
                 navController.popBackStack()
             }.onFailure { e ->
                 Toast.makeText(context, e.message ?: context.getString(R.string.health_delete_error), Toast.LENGTH_SHORT).show()

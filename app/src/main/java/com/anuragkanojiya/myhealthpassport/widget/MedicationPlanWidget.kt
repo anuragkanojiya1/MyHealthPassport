@@ -34,7 +34,7 @@ import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
 import com.anuragkanojiya.myhealthpassport.MainActivity
-import com.anuragkanojiya.myhealthpassport.data.local.database.AppDatabase
+import com.anuragkanojiya.myhealthpassport.R
 import com.anuragkanojiya.myhealthpassport.data.local.database.MedicationEntity
 import com.anuragkanojiya.myhealthpassport.feature.medication.MedicationTimeUtils
 
@@ -47,19 +47,13 @@ object MedicationPlanWidget : GlanceAppWidget() {
     override val sizeMode = SizeMode.Single
 
     override suspend fun provideGlance(context: Context, id: GlanceId) {
-        val medsFromDb = try {
-            val db = AppDatabase.getDatabase(context)
-            val dao = db.medicationDao()
-            dao.getAllMedicationsList()
-        } catch (_: Exception) {
-            emptyList()
-        }
-
-        val medications = if (medsFromDb.isNotEmpty()) medsFromDb else sampleMedications()
+        val widgetData = loadMedicationWidgetData(context)
+        val medications = widgetData.medications
         val takenCount = medications.count { it.isTaken }
         val totalCount = medications.size
-        val nextMed = medications.firstOrNull { !it.isTaken } ?: medications.firstOrNull()
-        val upcomingMed = medications.filter { !it.isTaken }.getOrNull(1) ?: medications.lastOrNull()
+        val remainingMedications = medications.filterNot { it.isTaken }
+        val nextMed = remainingMedications.firstOrNull()
+        val upcomingMed = remainingMedications.getOrNull(1)
 
         provideContent {
             PlanWidgetContent(
@@ -67,7 +61,8 @@ object MedicationPlanWidget : GlanceAppWidget() {
                 takenCount = takenCount,
                 totalCount = totalCount,
                 nextMedication = nextMed,
-                upcomingMedication = upcomingMed
+                upcomingMedication = upcomingMed,
+                dataAvailable = widgetData.isAvailable
             )
         }
     }
@@ -79,7 +74,8 @@ fun PlanWidgetContent(
     takenCount: Int,
     totalCount: Int,
     nextMedication: MedicationEntity?,
-    upcomingMedication: MedicationEntity?
+    upcomingMedication: MedicationEntity?,
+    dataAvailable: Boolean = true
 ) {
     val progress = if (totalCount > 0) takenCount.toFloat() / totalCount else 0f
     val percentStr = "${(progress * 100).toInt()}%"
@@ -165,116 +161,130 @@ fun PlanWidgetContent(
 
         Spacer(GlanceModifier.height(6.dp))
 
-        // Progress bar
-        LinearProgressIndicator(
-            progress = progress,
-            modifier = GlanceModifier.fillMaxWidth().height(6.dp).cornerRadius(3.dp),
-            color = primaryAccentColor,
-            backgroundColor = progressBgColor
+    // Progress bar
+    LinearProgressIndicator(
+        progress = progress,
+        modifier = GlanceModifier.fillMaxWidth().height(6.dp).cornerRadius(3.dp),
+        color = primaryAccentColor,
+        backgroundColor = progressBgColor
+    )
+
+    Spacer(GlanceModifier.height(12.dp))
+
+    if (nextMedication == null) {
+        Text(
+            text = when {
+                !dataAvailable -> context.getString(R.string.widget_medications_unavailable)
+                totalCount == 0 -> context.getString(R.string.widget_no_medications)
+                else -> context.getString(R.string.widget_medications_completed)
+            },
+            style = TextStyle(
+                fontWeight = FontWeight.Normal,
+                fontSize = 12.sp,
+                color = subtitleColor
+            )
         )
-
-        Spacer(GlanceModifier.height(12.dp))
-
-        // Next item card section
-        nextMedication?.let { med ->
+    } else {
+        val medication = nextMedication
+        Box(
+            modifier = GlanceModifier
+                .fillMaxWidth()
+                .background(cardBgColor)
+                .cornerRadius(16.dp)
+                .padding(vertical = 12.dp)
+                .padding(end = 12.dp)
+        ) {
+            Row(
+                modifier = GlanceModifier.fillMaxWidth(),
+                verticalAlignment = Alignment.Vertical.CenterVertically
+            ) {
                 Box(
                     modifier = GlanceModifier
-                        .fillMaxWidth()
-                        .background(cardBgColor)
-                        .cornerRadius(16.dp)
-                        .padding(vertical = 12.dp)
-                        .padding(end = 12.dp)
+                        .width(3.dp)
+                        .height(24.dp)
+                        .background(primaryAccentColor)
+                        .cornerRadius(2.dp)
+                ) {}
+
+                Spacer(GlanceModifier.width(10.dp))
+
+                Column(modifier = GlanceModifier.defaultWeight()) {
+                    Text(
+                        text = "NEXT · ${medication.time}",
+                        style = TextStyle(
+                            fontWeight = FontWeight.Medium,
+                            fontSize = 10.sp,
+                            color = primaryAccentColor
+                        )
+                    )
+                    Spacer(GlanceModifier.height(2.dp))
+                    val dosageText =
+                        if (medication.dosage.isNotBlank()) " · ${medication.dosage}" else ""
+                    Text(
+                        text = "${medication.medicationName}$dosageText",
+                        style = TextStyle(
+                            fontWeight = FontWeight.Medium,
+                            fontSize = 14.sp,
+                            color = titleColor
+                        )
+                    )
+                }
+
+                Box(
+                    modifier = GlanceModifier
+                        .background(buttonBgColor)
+                        .cornerRadius(12.dp)
+                        .padding(horizontal = 12.dp, vertical = 6.dp)
+                        .clickable(
+                            actionRunCallback<MarkMedicationTakenAction>(
+                                actionParametersOf(
+                                    MarkMedicationTakenAction.medicationIdKey to medication.id
+                                )
+                            )
+                        )
                 ) {
-                    Row(
-                        modifier = GlanceModifier.fillMaxWidth(),
-                        verticalAlignment = Alignment.Vertical.CenterVertically
-                    ) {
-                        // Left vertical accent bar
-                        Box(
-                            modifier = GlanceModifier
-                                .width(3.dp)
-                                .height(24.dp)
-                                .background(primaryAccentColor)
-                                .cornerRadius(2.dp)
-                        ) {}
-
-                        Spacer(GlanceModifier.width(10.dp))
-
-                        Column(modifier = GlanceModifier.defaultWeight()) {
-                            Text(
-                                text = "NEXT · ${med.time}",
-                                style = TextStyle(
-                                    fontWeight = FontWeight.Medium,
-                                    fontSize = 10.sp,
-                                    color = primaryAccentColor
-                                )
-                            )
-                            Spacer(GlanceModifier.height(2.dp))
-                            val dosageText = if (med.dosage.isNotBlank()) " · ${med.dosage}" else ""
-                            Text(
-                                text = "${med.medicationName}$dosageText",
-                                style = TextStyle(
-                                    fontWeight = FontWeight.Medium,
-                                    fontSize = 14.sp,
-                                    color = titleColor
-                                )
-                            )
-                        }
-
-                        Box(
-                            modifier = GlanceModifier
-                                .background(buttonBgColor)
-                                .cornerRadius(12.dp)
-                                .padding(horizontal = 12.dp, vertical = 6.dp)
-                                .clickable(
-                                    actionRunCallback<MarkMedicationTakenAction>(
-                                        actionParametersOf(MarkMedicationTakenAction.medicationIdKey to med.id)
-                                    )
-                                )
-                        ) {
-                            Text(
-                                text = "✓ Taken",
-                                style = TextStyle(
-                                    fontWeight = FontWeight.Bold,
-                                    fontSize = 12.sp,
-                                    color = buttonTextColor
-                                )
-                            )
-                        }
-                    }
-                }
-
-
-                Spacer(GlanceModifier.height(8.dp))
-
-                // Sub item: upcoming & remind me link
-                upcomingMedication?.let { upMed ->
-                    Row(
-                        modifier = GlanceModifier.fillMaxWidth()
-                            .padding(horizontal = 6.dp, vertical = 8.dp),
-                        verticalAlignment = Alignment.Vertical.CenterVertically
-                    ) {
-                        Text(
-                            text = "${upMed.time} · ${upMed.medicationName}",
-                            style = TextStyle(
-                                fontWeight = FontWeight.Normal,
-                                fontSize = 12.sp,
-                                color = subtitleColor
-                            )
+                    Text(
+                        text = "Mark taken",
+                        style = TextStyle(
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 12.sp,
+                            color = buttonTextColor
                         )
-                        Spacer(modifier = GlanceModifier.defaultWeight())
-                        Text(
-                            text = "Remind me",
-                            style = TextStyle(
-                                fontWeight = FontWeight.Bold,
-                                fontSize = 12.sp,
-                                color = primaryAccentColor
-                            )
-                        )
-                    }
+                    )
                 }
+            }
         }
+
+        Spacer(GlanceModifier.defaultWeight())
+
+        upcomingMedication?.let { upcoming ->
+            Row(
+                modifier = GlanceModifier.fillMaxWidth()
+                    .padding(horizontal = 6.dp, vertical = 8.dp),
+                verticalAlignment = Alignment.Vertical.CenterVertically
+            ) {
+                Text(
+                    text = "${upcoming.time} · ${upcoming.medicationName}",
+                    style = TextStyle(
+                        fontWeight = FontWeight.Normal,
+                        fontSize = 12.sp,
+                        color = subtitleColor
+                    )
+                )
+                Spacer(modifier = GlanceModifier.defaultWeight())
+                Text(
+                    text = "UP NEXT",
+                    style = TextStyle(
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 12.sp,
+                        color = primaryAccentColor
+                    )
+                )
+            }
+        }
+
     }
+}
 }
 
 @OptIn(androidx.glance.preview.ExperimentalGlancePreviewApi::class)

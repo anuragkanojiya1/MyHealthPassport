@@ -1,48 +1,20 @@
-# Add project specific ProGuard rules here.
-# You can control the set of applied configuration files using the
-# proguardFiles setting in build.gradle.
-#
-# For more details, see
-#   http://developer.android.com/guide/developing/tools/proguard.html
+# Keep line numbers for useful Crashlytics stack traces.
+-keepattributes SourceFile,LineNumberTable
+-renamesourcefileattribute SourceFile
 
-# If your project uses WebView with JS, uncomment the following
-# and specify the fully qualified class name to the JavaScript interface
-# class:
-#-keepclassmembers class fqcn.of.javascript.interface.for.webview {
-#   public *;
-#}
+# Gson reads/writes these encrypted JSON field names across app versions.
+-keepclassmembers,allowoptimization class com.anuragkanojiya.myhealthpassport.domain.model.UserHealthData {
+    <fields>;
+}
 
-# Uncomment this to preserve the line number information for
-# debugging stack traces.
-#-keepattributes SourceFile,LineNumberTable
+# WorkManager persists worker class names and loads workers by name after process
+# recreation. Keep this worker's name; its constructor is referenced by Hilt.
+-keepnames class com.anuragkanojiya.myhealthpassport.data.worker.GeminiWorker
 
-# If you keep the line number information, uncomment this to
-# hide the original source file name.
-#-renamesourcefileattribute SourceFile
-
-# Preserve attributes required for Firebase and Google Play Services
--keepattributes SourceFile,LineNumberTable,RuntimeVisibleAnnotations,Signature
-
-# Credential Manager & Google ID
--keep class androidx.credentials.** { *; }
--keep class com.google.android.libraries.identity.googleid.** { *; }
--dontwarn androidx.credentials.**
-
-# Google Play Services & Auth
--keep class com.google.android.gms.auth.** { *; }
--keep class com.google.android.gms.common.api.** { *; }
--keep class com.google.android.gms.tasks.** { *; }
--keep class com.google.firebase.** { *; }
-
-# Prevent shrinking of resources used by the auth UI
--keep class com.google.android.libraries.identity.googleid.internal.** { *; }
-
-# STRIPPING LOGS & DEBUG OVERHEAD
+# Strip routine debug logging, but retain warnings and errors.
 -assumenosideeffects class android.util.Log {
     public static boolean isLoggable(java.lang.String, int);
     public static int v(...);
     public static int d(...);
     public static int i(...);
-    public static int w(...);
-    public static int e(...);
 }

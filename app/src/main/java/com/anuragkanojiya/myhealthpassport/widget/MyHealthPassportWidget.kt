@@ -6,6 +6,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.glance.GlanceTheme
 import androidx.glance.LocalContext
+import androidx.glance.LocalSize
+import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.glance.GlanceId
@@ -41,7 +43,15 @@ import dagger.hilt.components.SingletonComponent
 
 object HealthChartWidget : GlanceAppWidget() {
 
-    override val sizeMode = SizeMode.Single
+    override val sizeMode = SizeMode.Responsive(
+        setOf(
+            DpSize(130.dp, 110.dp),
+            DpSize(180.dp, 160.dp),
+            DpSize(250.dp, 180.dp),
+            DpSize(320.dp, 240.dp),
+            DpSize(400.dp, 300.dp)
+        )
+    )
 
     @EntryPoint
     @InstallIn(SingletonComponent::class)
@@ -50,24 +60,34 @@ object HealthChartWidget : GlanceAppWidget() {
     }
 
     override suspend fun provideGlance(context: Context, id: GlanceId) {
-        val latestData = try {
+        val (latestData, dataLoadFailed) = try {
             val appContext = context.applicationContext
             val entryPoint = EntryPointAccessors.fromApplication(appContext, WidgetEntryPoint::class.java)
             val repository = entryPoint.healthRepository()
-            repository.getLatestHealthData()
+            repository.getLatestHealthData() to false
         } catch (e: Exception) {
             android.util.Log.e("HealthChartWidget", "Error getting health repository for widget", e)
-            null
+            null to true
         }
 
         provideContent {
-            HealthChartContent(context = context, data = latestData)
+            HealthChartContent(context = context, data = latestData, dataLoadFailed = dataLoadFailed)
         }
     }
 }
 
 @Composable
-fun HealthChartContent(context: Context, data: UserHealthData?) {
+fun HealthChartContent(
+    context: Context,
+    data: UserHealthData?,
+    dataLoadFailed: Boolean = false
+) {
+    val size = LocalSize.current
+    val isCompact = size.width < 180.dp || size.height < 150.dp
+    val horizontalPadding = if (size.width < 180.dp) 8.dp else 16.dp
+    val titleFontSize = if (isCompact) 15.sp else 19.sp
+    val detailFontSize = if (isCompact) 12.sp else 15.sp
+
     val backgroundColor = ColorProvider(
         day = Color(0xFFFFFFFF),
         night = Color(0xFF151C28)
@@ -98,7 +118,7 @@ fun HealthChartContent(context: Context, data: UserHealthData?) {
             .fillMaxSize()
             .background(backgroundColor)
             .cornerRadius(24.dp)
-            .padding(horizontal = 16.dp, vertical = 4.dp)
+            .padding(horizontal = horizontalPadding, vertical = 4.dp)
             .clickable(actionStartActivity(Intent(context, MainActivity::class.java))),
         verticalAlignment = Alignment.Vertical.CenterVertically,
         horizontalAlignment = Alignment.Horizontal.CenterHorizontally
@@ -114,13 +134,13 @@ fun HealthChartContent(context: Context, data: UserHealthData?) {
             text = titleText,
             style = TextStyle(
                 fontWeight = FontWeight.Bold,
-                fontSize = 19.sp,
+                fontSize = titleFontSize,
                 color = primaryAccentColor,
                 textAlign = TextAlign.Start
             )
         )
 
-        Spacer(GlanceModifier.height(12.dp))
+        Spacer(GlanceModifier.height(if (isCompact) 4.dp else 12.dp))
 
         // Content
         if (data != null) {
@@ -135,12 +155,12 @@ fun HealthChartContent(context: Context, data: UserHealthData?) {
                 text = bpText,
                 style = TextStyle(
                     fontWeight = FontWeight.Medium,
-                    fontSize = 15.sp,
+                    fontSize = detailFontSize,
                     color = bpColor
                 )
             )
 
-            Spacer(GlanceModifier.height(6.dp))
+            Spacer(GlanceModifier.height(if (isCompact) 2.dp else 6.dp))
 
             // Sugar
             val sugarText = try {
@@ -153,15 +173,19 @@ fun HealthChartContent(context: Context, data: UserHealthData?) {
                 text = sugarText,
                 style = TextStyle(
                     fontWeight = FontWeight.Medium,
-                    fontSize = 15.sp,
+                    fontSize = detailFontSize,
                     color = sugarColor
                 )
             )
 
-            Spacer(GlanceModifier.height(6.dp))
+            if (!isCompact) Spacer(GlanceModifier.height(6.dp))
 
             // Medications
-            val medsList = data.medications.split(",").map { m -> m.trim() }.filter { m -> m.isNotEmpty() }.take(2)
+            val medsList = if (isCompact) {
+                emptyList()
+            } else {
+                data.medications.split(",").map { m -> m.trim() }.filter { m -> m.isNotEmpty() }.take(2)
+            }
             if (medsList.isNotEmpty()) {
                 val medsText = try {
                     context.resources.getString(R.string.widget_meds, medsList.joinToString())
@@ -173,16 +197,18 @@ fun HealthChartContent(context: Context, data: UserHealthData?) {
                     text = medsText,
                     style = TextStyle(
                         fontWeight = FontWeight.Medium,
-                        fontSize = 15.sp,
+                        fontSize = detailFontSize,
                         color = medsColor
                     )
                 )
             }
         } else {
             val noDataText = try {
-                context.resources.getString(R.string.widget_no_data)
+                context.resources.getString(
+                    if (dataLoadFailed) R.string.widget_data_unavailable else R.string.widget_no_data
+                )
             } catch (_: Exception) {
-                "No health data found."
+                if (dataLoadFailed) "Health data unavailable." else "No health data found."
             }
 
             Text(
@@ -218,4 +244,3 @@ fun HealthChartContentPreview() {
         )
     }
 }
-

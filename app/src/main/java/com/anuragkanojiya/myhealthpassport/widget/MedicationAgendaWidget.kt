@@ -33,7 +33,7 @@ import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
 import com.anuragkanojiya.myhealthpassport.MainActivity
-import com.anuragkanojiya.myhealthpassport.data.local.database.AppDatabase
+import com.anuragkanojiya.myhealthpassport.R
 import com.anuragkanojiya.myhealthpassport.data.local.database.MedicationEntity
 
 class MedicationAgendaWidgetReceiver : GlanceAppWidgetReceiver() {
@@ -45,20 +45,14 @@ object MedicationAgendaWidget : GlanceAppWidget() {
     override val sizeMode = SizeMode.Single
 
     override suspend fun provideGlance(context: Context, id: GlanceId) {
-        val medsFromDb = try {
-            val db = AppDatabase.getDatabase(context)
-            val dao = db.medicationDao()
-            dao.getAllMedicationsList()
-        } catch (_: Exception) {
-            emptyList()
-        }
-
-        val medications = if (medsFromDb.isNotEmpty()) medsFromDb else sampleMedications()
+        val widgetData = loadMedicationWidgetData(context)
+        val medications = widgetData.medications
 
         provideContent {
             AgendaWidgetContent(
                 context = context,
-                medications = medications.take(3)
+                medications = medications.take(2),
+                dataAvailable = widgetData.isAvailable
             )
         }
     }
@@ -67,7 +61,8 @@ object MedicationAgendaWidget : GlanceAppWidget() {
 @Composable
 fun AgendaWidgetContent(
     context: Context,
-    medications: List<MedicationEntity>
+    medications: List<MedicationEntity>,
+    dataAvailable: Boolean = true
 ) {
     val backgroundColor = ColorProvider(day = Color(0xFFFFFFFF), night = Color(0xFF151C28))
     val titleColor = ColorProvider(day = Color(0xFF0F172A), night = Color(0xFFFFFFFF))
@@ -110,12 +105,25 @@ fun AgendaWidgetContent(
 
         Spacer(GlanceModifier.height(10.dp))
 
-        // Medication Checklist Rows
-        val nextMed = medications.firstOrNull { !it.isTaken }
-        medications.forEachIndexed { index, med ->
-            AgendaRow(med = med, isNextDose = (med == nextMed && !med.isTaken))
-            if (index < medications.lastIndex) {
-                Spacer(GlanceModifier.height(6.dp))
+        if (medications.isEmpty()) {
+            Text(
+                text = when {
+                    !dataAvailable -> context.getString(R.string.widget_medications_unavailable)
+                    else -> context.getString(R.string.widget_no_medications)
+                },
+                style = TextStyle(
+                    fontWeight = FontWeight.Normal,
+                    fontSize = 12.sp,
+                    color = subtitleColor
+                )
+            )
+        } else {
+            val nextMed = medications.firstOrNull { !it.isTaken }
+            medications.forEachIndexed { index, med ->
+                AgendaRow(med = med, isNextDose = (med == nextMed && !med.isTaken))
+                if (index < medications.lastIndex) {
+                    Spacer(GlanceModifier.height(6.dp))
+                }
             }
         }
 
@@ -123,7 +131,7 @@ fun AgendaWidgetContent(
 
         // Footer
         Text(
-            text = "Tap a dose to record it · Local reminders",
+            text = "Use Take now to record the next dose",
             style = TextStyle(
                 fontWeight = FontWeight.Normal,
                 fontSize = 12.sp,

@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Home
@@ -47,6 +48,7 @@ fun BottomNavigationBar(navController: NavController) {
         Modifier
             .shadow(5.dp)
             .background(color = MaterialTheme.colorScheme.surface)
+            .navigationBarsPadding()
             .height(64.dp)
             .fillMaxWidth()
             .padding(horizontal = 16.dp)

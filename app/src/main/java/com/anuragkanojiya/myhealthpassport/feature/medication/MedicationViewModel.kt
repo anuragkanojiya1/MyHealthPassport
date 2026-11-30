@@ -1,14 +1,11 @@
 package com.anuragkanojiya.myhealthpassport.feature.medication
 
 import android.content.Context
-import androidx.glance.appwidget.updateAll
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.anuragkanojiya.myhealthpassport.data.local.database.MedicationEntity
 import com.anuragkanojiya.myhealthpassport.domain.repository.MedicationRepository
-import com.anuragkanojiya.myhealthpassport.widget.MedicationAgendaWidget
-import com.anuragkanojiya.myhealthpassport.widget.MedicationCompactWidget
-import com.anuragkanojiya.myhealthpassport.widget.MedicationPlanWidget
+import com.anuragkanojiya.myhealthpassport.widget.refreshMedicationWidgets
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
@@ -57,9 +54,7 @@ class MedicationViewModel @Inject constructor(
 
     private fun updateWidgets() {
         viewModelScope.launch(Dispatchers.IO) {
-            runCatching { MedicationCompactWidget.updateAll(context) }
-            runCatching { MedicationPlanWidget.updateAll(context) }
-            runCatching { MedicationAgendaWidget.updateAll(context) }
+            refreshMedicationWidgets(context)
         }
     }
 

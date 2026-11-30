@@ -33,7 +33,7 @@ import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
 import com.anuragkanojiya.myhealthpassport.MainActivity
-import com.anuragkanojiya.myhealthpassport.data.local.database.AppDatabase
+import com.anuragkanojiya.myhealthpassport.R
 import com.anuragkanojiya.myhealthpassport.data.local.database.MedicationEntity
 
 class MedicationCompactWidgetReceiver : GlanceAppWidgetReceiver() {
@@ -45,25 +45,19 @@ object MedicationCompactWidget : GlanceAppWidget() {
     override val sizeMode = SizeMode.Single
 
     override suspend fun provideGlance(context: Context, id: GlanceId) {
-        val medsFromDb = try {
-            val db = AppDatabase.getDatabase(context)
-            val dao = db.medicationDao()
-            dao.getAllMedicationsList()
-        } catch (_: Exception) {
-            emptyList()
-        }
-
-        val medications = if (medsFromDb.isNotEmpty()) medsFromDb else sampleMedications()
+        val widgetData = loadMedicationWidgetData(context)
+        val medications = widgetData.medications
         val takenCount = medications.count { it.isTaken }
         val totalCount = medications.size
-        val nextMed = medications.firstOrNull { !it.isTaken } ?: medications.firstOrNull()
+        val nextMed = medications.firstOrNull { !it.isTaken }
 
         provideContent {
             CompactWidgetContent(
                 context = context,
                 takenCount = takenCount,
                 totalCount = totalCount,
-                nextMedication = nextMed
+                nextMedication = nextMed,
+                dataAvailable = widgetData.isAvailable
             )
         }
     }
@@ -74,7 +68,8 @@ fun CompactWidgetContent(
     context: Context,
     takenCount: Int,
     totalCount: Int,
-    nextMedication: MedicationEntity?
+    nextMedication: MedicationEntity?,
+    dataAvailable: Boolean = true
 ) {
     val progress = if (totalCount > 0) takenCount.toFloat() / totalCount else 0f
     val backgroundColor = ColorProvider(day = Color(0xFFFFFFFF), night = Color(0xFF151C28))
@@ -118,7 +113,6 @@ fun CompactWidgetContent(
             )
         }
 
-        Spacer(GlanceModifier.height(6.dp))
 
         // Doses taken count
         Row(verticalAlignment = Alignment.Vertical.Bottom) {
@@ -140,8 +134,6 @@ fun CompactWidgetContent(
             )
         }
 
-        Spacer(GlanceModifier.height(8.dp))
-
         // Progress indicator
         LinearProgressIndicator(
             progress = progress,
@@ -150,7 +142,7 @@ fun CompactWidgetContent(
             backgroundColor = progressBgColor
         )
 
-        Spacer(GlanceModifier.height(10.dp))
+        Spacer(GlanceModifier.height(8.dp))
 
         // Next dose info
         Text(
@@ -192,8 +184,6 @@ fun CompactWidgetContent(
                 }
             }
 
-//            Spacer(GlanceModifier.height(4.dp))
-
             // Full-width button at bottom
             Box(
                 modifier = GlanceModifier
@@ -217,7 +207,18 @@ fun CompactWidgetContent(
                     )
                 )
             }
-        }
+        } ?: Text(
+            text = when {
+                !dataAvailable -> context.getString(R.string.widget_medications_unavailable)
+                totalCount == 0 -> context.getString(R.string.widget_no_medications)
+                else -> context.getString(R.string.widget_medications_completed)
+            },
+            style = TextStyle(
+                fontWeight = FontWeight.Normal,
+                fontSize = 12.sp,
+                color = subtitleColor
+            )
+        )
     }
 }
 

@@ -42,6 +42,7 @@
 
         <receiver
             android:name=".widget.HealthWidgetReceiver"
+            android:label="@string/widget_health_label"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
@@ -53,6 +54,7 @@
 
         <receiver
             android:name=".widget.MedicationCompactWidgetReceiver"
+            android:label="@string/widget_medication_compact_label"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
@@ -64,6 +66,7 @@
 
         <receiver
             android:name=".widget.MedicationPlanWidgetReceiver"
+            android:label="@string/widget_medication_plan_label"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
@@ -75,6 +78,7 @@
 
         <receiver
             android:name=".widget.MedicationAgendaWidgetReceiver"
+            android:label="@string/widget_medication_agenda_label"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />

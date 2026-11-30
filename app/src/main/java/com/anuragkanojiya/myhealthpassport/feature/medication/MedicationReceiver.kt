@@ -4,12 +4,9 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.widget.Toast
-import androidx.glance.appwidget.updateAll
 import com.anuragkanojiya.myhealthpassport.data.local.database.AppDatabase
 import com.anuragkanojiya.myhealthpassport.data.local.database.MedicationEntity
-import com.anuragkanojiya.myhealthpassport.widget.MedicationAgendaWidget
-import com.anuragkanojiya.myhealthpassport.widget.MedicationCompactWidget
-import com.anuragkanojiya.myhealthpassport.widget.MedicationPlanWidget
+import com.anuragkanojiya.myhealthpassport.widget.refreshMedicationWidgets
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -55,9 +52,7 @@ class MedicationReceiver : BroadcastReceiver() {
                         if (target != null) {
                             dao.updateMedication(target.copy(isTaken = true))
                         }
-                        runCatching { MedicationCompactWidget.updateAll(context) }
-                        runCatching { MedicationPlanWidget.updateAll(context) }
-                        runCatching { MedicationAgendaWidget.updateAll(context) }
+                        refreshMedicationWidgets(context)
                     }
                     Toast.makeText(context, "Dose marked as taken ✓", Toast.LENGTH_SHORT).show()
                 }
@@ -89,9 +84,7 @@ class MedicationReceiver : BroadcastReceiver() {
                         val db = AppDatabase.getDatabase(context)
                         val dao = db.medicationDao()
                         dao.updateMedication(med)
-                        runCatching { MedicationCompactWidget.updateAll(context) }
-                        runCatching { MedicationPlanWidget.updateAll(context) }
-                        runCatching { MedicationAgendaWidget.updateAll(context) }
+                        refreshMedicationWidgets(context)
                     }
 
                     // Schedule single exact snooze alarm 10 minutes later
