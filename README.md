@@ -26,6 +26,7 @@ MyHealthPassport is a cutting-edge Android application built with Jetpack Compos
 
 - [📲 Download & Releases](#-download--releases)
 - [🚀 Key Features](#-key-features)
+- [💊 Medication Reminders](#-medication-reminders)
 - [🛠 Tech Stack](#-tech-stack)
 - [🏁 Getting Started](#-getting-started)
 - [📄 License](#-license)
@@ -72,6 +73,18 @@ Download **MyHealthPassport** on your Android device directly from the Google Pl
 
 ### 📱 Home Screen Widget
 *   **Jetpack Glance:** Stay updated with vital health stats directly from your home screen with beautifully designed widgets.
+
+---
+
+## 💊 Medication Reminders
+
+- Add medications with dosage, time, instructions, and an icon.
+- Receive exact scheduled notifications with **Take now** and **Snooze** actions.
+- Track daily adherence, next dose, and today's schedule.
+- Use a home screen widget:
+  - **Compact:** Taken count and next medication.
+  - **Plan:** Daily progress, next dose, and following dose.
+  - **Agenda:** Today's checklist with quick **Take now** actions.
 
 ---
 
