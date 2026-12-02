@@ -1,5 +1,7 @@
 package com.anuragkanojiya.myhealthpassport.domain.usecase
 
+import com.anuragkanojiya.myhealthpassport.feature.ai.domain.usecase.GeminiAnalysisUseCase
+import com.anuragkanojiya.myhealthpassport.feature.settings.domain.usecase.GetApiKeyUseCase
 import com.google.common.truth.Truth.assertThat
 import io.mockk.mockk
 import org.junit.Before

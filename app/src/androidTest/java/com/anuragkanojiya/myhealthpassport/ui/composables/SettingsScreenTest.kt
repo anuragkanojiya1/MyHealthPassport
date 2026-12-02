@@ -7,9 +7,9 @@ import androidx.compose.ui.test.performClick
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.anuragkanojiya.myhealthpassport.domain.model.SettingsUiState
-import com.anuragkanojiya.myhealthpassport.feature.settings.SettingsScreen
-import com.anuragkanojiya.myhealthpassport.feature.settings.SettingsViewModel
+import com.anuragkanojiya.myhealthpassport.feature.settings.presenation.state.SettingsUiState
+import com.anuragkanojiya.myhealthpassport.feature.settings.presenation.screen.SettingsScreen
+import com.anuragkanojiya.myhealthpassport.feature.settings.presenation.viewmodel.SettingsViewModel
 import com.anuragkanojiya.myhealthpassport.navigation.Screen
 import io.mockk.every
 import io.mockk.mockk

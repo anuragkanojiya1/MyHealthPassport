@@ -3,13 +3,13 @@
 -renamesourcefileattribute SourceFile
 
 # Gson reads/writes these encrypted JSON field names across app versions.
--keepclassmembers,allowoptimization class com.anuragkanojiya.myhealthpassport.domain.model.UserHealthData {
+-keepclassmembers,allowoptimization class com.anuragkanojiya.myhealthpassport.feature.health.domain.model.UserHealthData {
     <fields>;
 }
 
 # WorkManager persists worker class names and loads workers by name after process
 # recreation. Keep this worker's name; its constructor is referenced by Hilt.
--keepnames class com.anuragkanojiya.myhealthpassport.data.worker.GeminiWorker
+-keepnames class com.anuragkanojiya.myhealthpassport.feature.ai.data.worker.GeminiWorker
 
 # Strip routine debug logging, but retain warnings and errors.
 -assumenosideeffects class android.util.Log {

@@ -27,6 +27,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
 
@@ -57,7 +58,8 @@ fun BottomNavItem(
                 .height(animatedHeight)
                 .shadow(
                     elevation = animatedElevation,
-                    shape = RoundedCornerShape(20.dp)
+                    shape = RoundedCornerShape(20.dp),
+                    ambientColor = Color.White,
                 )
                 .background(
                     color = MaterialTheme.colorScheme.surface,

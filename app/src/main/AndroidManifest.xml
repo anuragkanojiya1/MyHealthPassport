@@ -89,7 +89,7 @@
         </receiver>
 
         <receiver
-            android:name=".feature.medication.MedicationReceiver"
+            android:name=".feature.medication.receiver.MedicationReceiver"
             android:exported="false">
             <intent-filter>
                 <action android:name="com.anuragkanojiya.myhealthpassport.ACTION_MEDICATION_REMINDER" />
@@ -99,7 +99,7 @@
         </receiver>
 
         <receiver
-            android:name=".NetworkReceiver"
+            android:name=".core.network.NetworkReceiver"
             android:exported="false">
         <intent-filter>
             <action android:name="android.intent.action.AIRPLANE_MODE" />

@@ -32,7 +32,7 @@ import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
 import com.anuragkanojiya.myhealthpassport.MainActivity
 import com.anuragkanojiya.myhealthpassport.R
-import com.anuragkanojiya.myhealthpassport.data.local.database.MedicationEntity
+import com.anuragkanojiya.myhealthpassport.feature.medication.data.dto.MedicationEntity
 import com.anuragkanojiya.myhealthpassport.core.designsystem.theme.WidgetBackground
 import com.anuragkanojiya.myhealthpassport.core.designsystem.theme.WidgetButtonContent
 import com.anuragkanojiya.myhealthpassport.core.designsystem.theme.WidgetPrimary

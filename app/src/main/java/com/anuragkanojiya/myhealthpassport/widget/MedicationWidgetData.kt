@@ -3,9 +3,9 @@ package com.anuragkanojiya.myhealthpassport.widget
 import android.content.Context
 import android.util.Log
 import androidx.glance.appwidget.updateAll
-import com.anuragkanojiya.myhealthpassport.data.local.database.AppDatabase
-import com.anuragkanojiya.myhealthpassport.data.local.database.MedicationEntity
-import com.anuragkanojiya.myhealthpassport.feature.medication.MedicationTimeUtils
+import com.anuragkanojiya.myhealthpassport.core.database.AppDatabase
+import com.anuragkanojiya.myhealthpassport.feature.medication.data.dto.MedicationEntity
+import com.anuragkanojiya.myhealthpassport.feature.medication.util.MedicationTimeUtils
 
 internal data class MedicationWidgetData(
     val medications: List<MedicationEntity>,

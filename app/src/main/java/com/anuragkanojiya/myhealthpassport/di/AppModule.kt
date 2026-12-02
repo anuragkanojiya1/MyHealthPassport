@@ -2,11 +2,11 @@ package com.anuragkanojiya.myhealthpassport.di
 
 import android.content.Context
 import androidx.work.WorkManager
-import com.anuragkanojiya.myhealthpassport.data.local.database.AppDatabase
-import com.anuragkanojiya.myhealthpassport.data.local.database.EmergencyContactDao
-import com.anuragkanojiya.myhealthpassport.data.local.database.MedicationDao
-import com.anuragkanojiya.myhealthpassport.data.repository.HealthRepositoryImpl
-import com.anuragkanojiya.myhealthpassport.domain.repository.HealthRepository
+import com.anuragkanojiya.myhealthpassport.core.database.AppDatabase
+import com.anuragkanojiya.myhealthpassport.feature.emergency.data.datasource.local.EmergencyContactDao
+import com.anuragkanojiya.myhealthpassport.feature.medication.data.datasource.local.MedicationDao
+import com.anuragkanojiya.myhealthpassport.feature.health.data.repository.HealthRepositoryImpl
+import com.anuragkanojiya.myhealthpassport.feature.health.domain.repository.HealthRepository
 import com.anuragkanojiya.myhealthpassport.core.security.CryptoManager
 import com.google.firebase.Timestamp
 import com.google.firebase.auth.FirebaseAuth

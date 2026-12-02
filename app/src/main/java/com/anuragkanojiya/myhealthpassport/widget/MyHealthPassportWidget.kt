@@ -32,8 +32,8 @@ import androidx.glance.text.TextAlign
 import androidx.glance.text.TextStyle
 import com.anuragkanojiya.myhealthpassport.MainActivity
 import com.anuragkanojiya.myhealthpassport.R
-import com.anuragkanojiya.myhealthpassport.domain.model.UserHealthData
-import com.anuragkanojiya.myhealthpassport.domain.repository.HealthRepository
+import com.anuragkanojiya.myhealthpassport.feature.health.domain.model.UserHealthData
+import com.anuragkanojiya.myhealthpassport.feature.health.domain.repository.HealthRepository
 import dagger.hilt.EntryPoint
 import dagger.hilt.InstallIn
 import dagger.hilt.android.EntryPointAccessors

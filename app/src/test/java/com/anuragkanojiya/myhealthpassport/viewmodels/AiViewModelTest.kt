@@ -2,11 +2,11 @@ package com.anuragkanojiya.myhealthpassport.viewmodels
 
 import app.cash.turbine.test
 import androidx.work.WorkManager
-import com.anuragkanojiya.myhealthpassport.domain.model.UserHealthData
-import com.anuragkanojiya.myhealthpassport.domain.repository.HealthRepository
-import com.anuragkanojiya.myhealthpassport.domain.usecase.GeminiAnalysisUseCase
-import com.anuragkanojiya.myhealthpassport.feature.ai.AiViewModel
-import com.anuragkanojiya.myhealthpassport.feature.health.UiState
+import com.anuragkanojiya.myhealthpassport.feature.health.domain.model.UserHealthData
+import com.anuragkanojiya.myhealthpassport.feature.health.domain.repository.HealthRepository
+import com.anuragkanojiya.myhealthpassport.feature.ai.domain.usecase.GeminiAnalysisUseCase
+import com.anuragkanojiya.myhealthpassport.feature.ai.presentation.viewmodel.AiViewModel
+import com.anuragkanojiya.myhealthpassport.feature.health.presentation.state.UiState
 import com.google.common.truth.Truth.assertThat
 import io.mockk.coEvery
 import io.mockk.mockk

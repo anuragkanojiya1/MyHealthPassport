@@ -5,7 +5,7 @@ import android.util.Log
 import androidx.glance.GlanceId
 import androidx.glance.action.ActionParameters
 import androidx.glance.appwidget.action.ActionCallback
-import com.anuragkanojiya.myhealthpassport.data.local.database.AppDatabase
+import com.anuragkanojiya.myhealthpassport.core.database.AppDatabase
 
 class MarkMedicationTakenAction : ActionCallback {
     override suspend fun onAction(
