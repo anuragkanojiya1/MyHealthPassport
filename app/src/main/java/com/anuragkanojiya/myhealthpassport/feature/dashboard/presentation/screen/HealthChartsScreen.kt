@@ -331,7 +331,7 @@ fun ChartCard(
                     if (isLoading) {
                         CircularProgressIndicator(modifier = Modifier.size(24.dp), color = MaterialTheme.colorScheme.onPrimary)
                     } else {
-                        Text(stringResource(R.string.report_get_ai_insights), color = MaterialTheme.colorScheme.onPrimary, fontWeight = FontWeight.Bold)
+                        Text(stringResource(R.string.report_get_ai_insights), color = Color.White, fontWeight = FontWeight.Bold)
                     }
                 }
             }

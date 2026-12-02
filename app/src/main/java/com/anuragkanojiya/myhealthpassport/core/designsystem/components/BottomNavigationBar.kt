@@ -34,7 +34,11 @@ import com.anuragkanojiya.myhealthpassport.R
 import com.anuragkanojiya.myhealthpassport.navigation.Screen
 
 @Composable
-fun BottomNavigationBar(navController: NavController) {
+fun BottomNavigationBar(
+    navController: NavController,
+    selectedRoute: String,
+    onItemSelected: (String) -> Unit
+) {
     val items = listOf(
         BottomNavScreen(stringResource(R.string.nav_home), Icons.Filled.Home, Icons.Outlined.Home, Screen.FlipAnimation.route),
         BottomNavScreen(stringResource(R.string.nav_medication), Icons.Filled.Medication, Icons.Outlined.Medication, Screen.MedicationScreen.route),
@@ -58,7 +62,7 @@ fun BottomNavigationBar(navController: NavController) {
             verticalAlignment = Alignment.CenterVertically,
         ) {
             for (screen in items) {
-                val isSelected = screen.route == currentRoute
+                val isSelected = screen.route == selectedRoute
                 val animatedWeight by animateFloatAsState(targetValue = if (isSelected) 1.5f else 1f)
                 Box(
                     modifier = Modifier.weight(animatedWeight),
@@ -70,6 +74,7 @@ fun BottomNavigationBar(navController: NavController) {
                             interactionSource = interactionSource,
                             indication = null
                         ) {
+                            onItemSelected(screen.route)
                             if (currentRoute != screen.route) {
                                 navController.navigate(screen.route) {
                                     popUpTo(navController.graph.findStartDestination().id) {

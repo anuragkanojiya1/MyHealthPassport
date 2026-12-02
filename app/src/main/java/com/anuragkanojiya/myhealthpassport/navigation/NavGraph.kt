@@ -5,11 +5,15 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.navArgument
 import com.anuragkanojiya.myhealthpassport.ui.screens.SignInScreen
 import com.anuragkanojiya.myhealthpassport.ui.screens.SignUpScreen
@@ -45,6 +49,21 @@ fun NavGraph(
 ) {
 
     val auth = FirebaseAuth.getInstance()
+    val selectedBottomRoute = rememberSaveable {
+        mutableStateOf(Screen.FlipAnimation.route)
+    }
+    val currentRoute = navController.currentBackStackEntryAsState().value?.destination?.route
+
+    LaunchedEffect(currentRoute) {
+        when (currentRoute) {
+            Screen.FlipAnimation.route,
+            Screen.MedicationScreen.route,
+            Screen.ChartScreen.route -> selectedBottomRoute.value = currentRoute
+        }
+    }
+    val onBottomNavSelected: (String) -> Unit = { route ->
+        selectedBottomRoute.value = route
+    }
 
     NavHost(navController, startDestination = Screen.SplashScreen.route) {
 
@@ -66,7 +85,11 @@ fun NavGraph(
             Screen.HealthInfo.route,
             enterTransition = { slideInHorizontally(initialOffsetX = { it }) + fadeIn() },
             exitTransition = { slideOutHorizontally(targetOffsetX = { -it }) + fadeOut() }) {
-            NavigationDrawer(navController = navController) {
+            NavigationDrawer(
+                navController = navController,
+                selectedBottomRoute = selectedBottomRoute.value,
+                onBottomNavSelected = onBottomNavSelected
+            ) {
                 HealthInfo(
                     navController = navController,
                     healthViewModel = hiltViewModel()
@@ -75,7 +98,11 @@ fun NavGraph(
         }
 
         composable(Screen.MedicationScreen.route) {
-            NavigationDrawer(navController = navController) {
+            NavigationDrawer(
+                navController = navController,
+                selectedBottomRoute = selectedBottomRoute.value,
+                onBottomNavSelected = onBottomNavSelected
+            ) {
                 MedicationScreen(navController = navController)
             }
         }
@@ -84,7 +111,11 @@ fun NavGraph(
             Screen.GetHealthInfo.route,
             enterTransition = { slideInHorizontally(initialOffsetX = { it }) + fadeIn() },
             exitTransition = { slideOutHorizontally(targetOffsetX = { -it }) + fadeOut() }) {
-            NavigationDrawer(navController = navController) {
+            NavigationDrawer(
+                navController = navController,
+                selectedBottomRoute = selectedBottomRoute.value,
+                onBottomNavSelected = onBottomNavSelected
+            ) {
                 GetHealthInfo(
                     navController = navController,
                     healthViewModel = hiltViewModel()
@@ -111,7 +142,11 @@ fun NavGraph(
             Screen.EmergencyContacts.route,
             enterTransition = { slideInHorizontally(initialOffsetX = { it }) + fadeIn() },
             exitTransition = { slideOutHorizontally(targetOffsetX = { -it }) + fadeOut() }) {
-            NavigationDrawer(navController = navController) {
+            NavigationDrawer(
+                navController = navController,
+                selectedBottomRoute = selectedBottomRoute.value,
+                onBottomNavSelected = onBottomNavSelected
+            ) {
                 EmergencyContactsScreen(navController = navController)
             }
         }
@@ -131,7 +166,11 @@ fun NavGraph(
             Screen.HealthAiScreen.route,
             enterTransition = { slideInHorizontally(initialOffsetX = { it }) + fadeIn() },
             exitTransition = { slideOutHorizontally(targetOffsetX = { -it }) + fadeOut() }) {
-            NavigationDrawer(navController = navController) {
+            NavigationDrawer(
+                navController = navController,
+                selectedBottomRoute = selectedBottomRoute.value,
+                onBottomNavSelected = onBottomNavSelected
+            ) {
                 HealthAiScreen(
                     navController = navController,
                     aiViewModel = aiViewModel,
@@ -144,7 +183,11 @@ fun NavGraph(
             Screen.FlipAnimation.route,
             enterTransition = { slideInHorizontally(initialOffsetX = { it }) + fadeIn() },
             exitTransition = { slideOutHorizontally(targetOffsetX = { -it }) + fadeOut() }) {
-            NavigationDrawer(navController = navController) {
+            NavigationDrawer(
+                navController = navController,
+                selectedBottomRoute = selectedBottomRoute.value,
+                onBottomNavSelected = onBottomNavSelected
+            ) {
                 HomeScreen(navController = navController)
             }
         }
@@ -154,7 +197,11 @@ fun NavGraph(
             enterTransition = { slideInHorizontally(initialOffsetX = { it }) + fadeIn() },
             exitTransition = { slideOutHorizontally(targetOffsetX = { -it }) + fadeOut() }
         ) {
-            NavigationDrawer(navController = navController) {
+            NavigationDrawer(
+                navController = navController,
+                selectedBottomRoute = selectedBottomRoute.value,
+                onBottomNavSelected = onBottomNavSelected
+            ) {
                 AgentScreen(
                     navController = navController,
                     agentViewModel = hiltViewModel(),
@@ -167,7 +214,11 @@ fun NavGraph(
             Screen.ChartScreen.route,
             enterTransition = { slideInHorizontally(initialOffsetX = { it }) + fadeIn() },
             exitTransition = { slideOutHorizontally(targetOffsetX = { -it }) + fadeOut() }) {
-            NavigationDrawer(navController = navController) {
+            NavigationDrawer(
+                navController = navController,
+                selectedBottomRoute = selectedBottomRoute.value,
+                onBottomNavSelected = onBottomNavSelected
+            ) {
                 ChartScreen(navController = navController)
             }
         }

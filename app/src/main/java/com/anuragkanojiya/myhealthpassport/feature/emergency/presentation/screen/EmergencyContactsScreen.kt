@@ -263,7 +263,7 @@ fun EmergencyContactRow(
                     Text(
                         text = stringResource(R.string.emergency_call_button),
                         fontSize = 12.sp,
-                        color = MaterialTheme.colorScheme.onPrimary,
+                        color = Color.White,
                         fontWeight = FontWeight.Bold
                     )
                 }
@@ -363,7 +363,7 @@ fun AddContactSection(
         FilledIconButton(
             onClick = { isExpanded = !isExpanded },
             colors = IconButtonDefaults.iconButtonColors(containerColor = Color.Transparent,
-                contentColor = MaterialTheme.colorScheme.onPrimary),
+                contentColor = Color.White),
             shape = CircleShape,
             modifier = Modifier
                 .padding(bottom = 8.dp)

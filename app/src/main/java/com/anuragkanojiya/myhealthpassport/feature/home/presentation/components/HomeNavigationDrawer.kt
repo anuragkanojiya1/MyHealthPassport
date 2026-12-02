@@ -46,6 +46,8 @@ import com.anuragkanojiya.myhealthpassport.core.designsystem.components.BottomNa
 @Composable
 fun NavigationDrawer(
     navController: NavController,
+    selectedBottomRoute: String = Screen.FlipAnimation.route,
+    onBottomNavSelected: (String) -> Unit = {},
     content: @Composable () -> Unit
 ) {
     val coroutineScope = rememberCoroutineScope()
@@ -109,7 +111,7 @@ fun NavigationDrawer(
                         Spacer(modifier = Modifier.heightIn(max = 16.dp))
                         Text(
                             text = Firebase.auth.currentUser?.displayName ?: "MyHealthPassport",
-                            color = MaterialTheme.colorScheme.onPrimary,
+                            color = Color(0xFFFFFFFF),
                             style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold),
                             fontSize = 22.sp
                         )
@@ -265,7 +267,11 @@ fun NavigationDrawer(
                 }
             },
             bottomBar = {
-                BottomNavigationBar(navController)
+                BottomNavigationBar(
+                    navController = navController,
+                    selectedRoute = selectedBottomRoute,
+                    onItemSelected = onBottomNavSelected
+                )
             },
             containerColor = MaterialTheme.colorScheme.background
         ) { innerPadding ->
