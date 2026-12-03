@@ -2,7 +2,7 @@
 
 MyHealthPassport is a cutting-edge Android application built with Jetpack Compose that securely stores, manages, and analyzes patients' medical data. It integrates AI agents, voice-based interaction, health analytics, and emergency assistance to provide users with a comprehensive digital health assistant.
 
-![app_image](https://github.com/user-attachments/assets/9d781833-217e-4492-8fd1-b94b44f91119)
+![app_image](https://github.com/user-attachments/assets/629659cd-b4f0-4159-8d18-d71225d9fa49)
 
 <p align="left">
   <a href="https://play.google.com/store/apps/details?id=com.anuragkanojiya.myhealthpassport">
