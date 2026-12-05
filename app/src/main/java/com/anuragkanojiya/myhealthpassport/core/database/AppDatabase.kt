@@ -12,7 +12,7 @@ import com.anuragkanojiya.myhealthpassport.feature.medication.data.dto.Medicatio
 @Database(
     entities = [EmergencyContactEntity::class, MedicationEntity::class],
     version = 3,
-    exportSchema = false
+    exportSchema = true
 )
 abstract class AppDatabase : RoomDatabase() {
     abstract fun contactDao(): EmergencyContactDao
@@ -29,7 +29,8 @@ abstract class AppDatabase : RoomDatabase() {
                     AppDatabase::class.java,
                     "app_health_passport_db"
                 )
-                .fallbackToDestructiveMigration(true)
+                .fallbackToDestructiveMigrationFrom(true, 1, 2)
+                .addMigrations(*DatabaseMigrations.ALL)
                 .build()
                 INSTANCE = instance
                 instance

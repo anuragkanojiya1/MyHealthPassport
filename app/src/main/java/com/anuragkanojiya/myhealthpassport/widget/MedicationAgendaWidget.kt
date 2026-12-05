@@ -142,7 +142,7 @@ fun AgendaWidgetContent(
 
         // Footer
         Text(
-            text = "Use Take now to record the next dose",
+            text = "Tap Take now to record the next dose",
             style = TextStyle(
                 fontWeight = FontWeight.Normal,
                 fontSize = 12.sp,

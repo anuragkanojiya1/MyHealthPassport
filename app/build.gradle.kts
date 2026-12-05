@@ -39,6 +39,8 @@ android {
         buildConfigField("String", "WEB_CLIENT_ID", "\"$webClientId\"")
         buildConfigField("String", "MODEL_NAME", "\"gemini-flash-lite-latest\"")
 
+
+
     }
 
     signingConfigs {
@@ -203,3 +205,8 @@ kotlin {
         jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
     }
 }
+
+ksp {
+    arg("room.schemaLocation", "$projectDir/schemas")
+}
+

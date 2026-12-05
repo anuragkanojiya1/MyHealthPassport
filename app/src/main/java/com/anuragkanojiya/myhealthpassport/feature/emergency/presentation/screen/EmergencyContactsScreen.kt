@@ -44,11 +44,13 @@ import com.anuragkanojiya.myhealthpassport.core.designsystem.theme.HealthBlue
 import com.anuragkanojiya.myhealthpassport.core.designsystem.theme.HealthBlueDark
 import com.anuragkanojiya.myhealthpassport.core.designsystem.theme.MyHealthPassportTheme
 import androidx.core.net.toUri
+import androidx.navigation.compose.rememberNavController
 import com.anuragkanojiya.myhealthpassport.R
 import com.anuragkanojiya.myhealthpassport.feature.emergency.data.dto.EmergencyContactEntity
 import com.anuragkanojiya.myhealthpassport.feature.emergency.domain.model.EmergencyContact
 import com.anuragkanojiya.myhealthpassport.feature.emergency.presentation.viewmodel.EmergencyContactViewModel
 import com.anuragkanojiya.myhealthpassport.feature.emergency.presentation.viewmodel.EmergencyContactViewModelFactory
+import com.anuragkanojiya.myhealthpassport.feature.home.presentation.components.NavigationDrawer
 
 @Composable
 fun EmergencyContactsScreen(navController: NavController) {
@@ -386,17 +388,19 @@ fun AddContactSection(
 @Composable
 fun EmergencyContactsScreenPreview() {
     MyHealthPassportTheme {
-        EmergencyContactsList(
-            standardContacts = listOf(
-                EmergencyContact("Police", "100"),
-                EmergencyContact("Ambulance", "102")
-            ),
-            savedContacts = listOf(
-                EmergencyContactEntity(id = 1, name = "Family Doctor", phone = "555-0199"),
-                EmergencyContactEntity(id = 2, name = "Local Clinic", phone = "555-0123")
-            ),
-            onAddContact = { _, _ -> },
-            onDeleteContact = {}
-        )
+        NavigationDrawer(rememberNavController()) {
+            EmergencyContactsList(
+                standardContacts = listOf(
+                    EmergencyContact("Police", "100"),
+                    EmergencyContact("Ambulance", "102")
+                ),
+                savedContacts = listOf(
+                    EmergencyContactEntity(id = 1, name = "Family Doctor", phone = "555-0199"),
+                    EmergencyContactEntity(id = 2, name = "Local Clinic", phone = "555-0123")
+                ),
+                onAddContact = { _, _ -> },
+                onDeleteContact = {}
+            )
+        }
     }
 }
